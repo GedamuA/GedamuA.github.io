@@ -122,6 +122,7 @@ const gh = {
   get repo() { return localStorage.getItem("gh_repo") || guessRepo(); },
   get branch() { return localStorage.getItem("gh_branch") || "main"; },
   get token() { return localStorage.getItem("gh_token") || ""; },
+  get jobsRepo() { return localStorage.getItem("gh_jobs_repo") || "GedamuA/job-finder"; },
 };
 function guessRepo() {
   const h = location.hostname;
@@ -147,15 +148,16 @@ const b64encode = (str) => { const bytes = new TextEncoder().encode(str); let bi
 const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
 
 async function api(path, opts = {}) {
-  const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/${path}`, {
+  const repo = opts.repo || gh.repo;
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
     ...opts, headers: { Authorization: `Bearer ${gh.token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) },
   });
-  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`${r.status} ${j.message || r.statusText}. ${hint(r.status, opts.method)}`); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`${r.status} ${j.message || r.statusText}. ${hint(r.status, opts.method, repo)}`); }
   return r.json();
 }
-function hint(status, method) {
+function hint(status, method, repo = gh.repo) {
   if (status === 401) return "The token is wrong or expired: copy it again (starts with github_pat_ or ghp_) with no extra spaces.";
-  if (status === 404) return `The token cannot see the repo "${gh.repo}". Check the repo name, and in the token's settings choose "Only select repositories" → ${gh.repo.split("/")[1] || "your repo"}.`;
+  if (status === 404) return `The token cannot see the repo "${repo}". Check the repo name, and in the token's settings choose "Only select repositories" → add ${repo.split("/")[1] || "your repo"}.`;
   if (status === 403) return method === "PUT"
     ? 'The token cannot write: in its settings set Repository permissions → Contents to "Read and write".'
     : 'The token lacks permission: set Repository permissions → Contents to "Read and write".';
@@ -241,7 +243,8 @@ async function uploadImage(file) {
 // ---------- rendering ----------
 function renderTabs() {
   $("tabs").innerHTML = Object.entries(SECTIONS).map(([k, s]) =>
-    `<button data-k="${k}" class="${k === current ? "on" : ""}">${s.label}<span class="count">${s.single ? "" : (data[k] || []).length}</span></button>`).join("");
+    `<button data-k="${k}" class="${k === current ? "on" : ""}">${s.label}<span class="count">${s.single ? "" : (data[k] || []).length}</span></button>`).join("") +
+    `<div class="tabsep"></div><button data-k="jobs" class="${current === "jobs" ? "on" : ""}">💼 Jobs <span class="count">${typeof jobsNewCount === "function" ? jobsNewCount() : ""}</span></button>`;
   $("tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { current = b.dataset.k; filter = ""; renderTabs(); renderPanel(); }));
 }
 
@@ -285,6 +288,7 @@ function itemHTML(sec, obj, i, n) {
 }
 
 function renderPanel() {
+  if (current === "jobs") return renderJobs();
   const sec = SECTIONS[current];
   const panel = $("panel");
   if (sec.single) {
@@ -368,11 +372,13 @@ function bindItems(sec) {
 }
 
 // ---------- init ----------
-$("gh-repo").value = gh.repo; $("gh-branch").value = gh.branch; $("gh-token").value = gh.token;
+$("gh-repo").value = gh.repo; $("gh-branch").value = gh.branch; $("gh-token").value = gh.token; $("gh-jobs-repo").value = gh.jobsRepo;
 $("gh-save").onclick = () => {
   localStorage.setItem("gh_repo", $("gh-repo").value.trim());
   localStorage.setItem("gh_branch", $("gh-branch").value.trim() || "main");
   localStorage.setItem("gh_token", $("gh-token").value.trim());
+  localStorage.setItem("gh_jobs_repo", $("gh-jobs-repo").value.trim() || "GedamuA/job-finder");
+  if (typeof resetJobs === "function") resetJobs();
   if (dirty && !confirm("Reloading will replace your unpublished edits with the GitHub copy (your draft stays saved in this browser). Continue?")) return;
   load();
 };

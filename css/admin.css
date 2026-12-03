@@ -54,3 +54,25 @@ main { min-width: 0; }
 .paperbox { background: #f3f7fd; border: 1px solid #d6e4f7; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
 .paperbox > span { font-weight: 600; color: #1a5fb4; }
 .paperbox .row { margin: 6px 0; }
+.tabsep { height: 1px; background: #d0d7de; margin: 10px 8px; }
+.jobs-meta { color: #5f6b7a; margin: -4px 0 10px; }
+.jobs-error { color: #b42318; }
+.jobtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.jobtabs button { border-radius: 999px; padding: 4px 12px; }
+.jobtabs button.on { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }
+.jobtabs button span { opacity: .7; font-size: 12px; margin-left: 2px; }
+.jobtop { display: flex; gap: 14px; align-items: flex-start; }
+.score { flex: 0 0 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+.score.hi { background: #dcfae6; color: #067647; } .score.mid { background: #fef0c7; color: #93370d; } .score.lo { background: #f2f4f7; color: #475467; }
+.jobmain { flex: 1; min-width: 0; }
+.jobtitle { font-weight: 600; font-size: 15px; text-decoration: none; }
+.jobtitle:hover { text-decoration: underline; }
+.jobsub { color: #344054; margin: 2px 0 6px; }
+.jobsub .muted { color: #667085; font-size: 13px; }
+.why span { display: inline-block; background: #eef4ff; color: #3538cd; font-size: 12px; padding: 1px 8px; border-radius: 999px; margin: 0 4px 4px 0; }
+.jobnote { font-size: 13px; color: #5f6b7a; margin-top: 4px; }
+.applied { color: #067647; font-weight: 600; font-size: 13px; align-self: center; }
+button.primary-soft { background: #eef4ff; border-color: #c7d7fe; color: #1a5fb4; }
+.draft { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #d0d7de; }
+.draft textarea { font-family: inherit; line-height: 1.5; }
+.btnlink { align-self: center; font-size: 13px; margin: 0 6px; }
