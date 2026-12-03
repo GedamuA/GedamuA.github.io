@@ -7,69 +7,403 @@
     "email": "alemugedamu@gmail.com",
     "bio": "I am a Postdoctoral Fellow at <b>Khalifa University</b>, Abu Dhabi. I am a computer vision researcher with over seven years of experience, focusing on <b>multimodal video understanding, reasoning, and action quality assessment</b>. My interests span vision-language models, multimodal large language models, multimodal reasoning, life-science LLMs, multimodal reinforcement learning, and self-/semi-supervised learning. I enjoy hard problems and building effective solutions under limited-resource settings.\n\nI received my Ph.D. in Computer Science and Technology from the <b>University of Electronic Science and Technology of China (UESTC)</b> in 2022, and then was a Postdoctoral Fellow at UESTC and a Researcher at the Sichuan Artificial Intelligence Research Institute (Yibin). I have published 20+ papers as first or second author in venues such as IEEE TIP, Pattern Recognition, IEEE TMM, and IEEE TCSVT. In 2024 I was awarded the honorary title of <i>Sichuan Province Foreign High-Level Talent</i>.",
     "links": [
-      { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=dbrVI_oAAAAJ&hl=en" },
-      { "label": "GitHub", "url": "https://github.com/GedamuA" }
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=dbrVI_oAAAAJ&hl=en"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/GedamuA"
+      }
     ],
-    "interests": ["Vision-Language Models", "Multimodal LLMs", "Video Understanding", "Action Quality Assessment", "Self-/Semi-supervised Learning", "Multimodal Reasoning"]
+    "interests": [
+      "Vision-Language Models",
+      "Multimodal LLMs",
+      "Video Understanding",
+      "Action Quality Assessment",
+      "Self-/Semi-supervised Learning",
+      "Multimodal Reasoning"
+    ]
   },
   "news": [
-    { "date": "2026-05-01", "text": "Paper <b>“Learning from Ambiguity”</b> on uncertainty-weighted medical image segmentation accepted to <b>ICIP 2026</b>." },
-    { "date": "2026-01-15", "text": "Paper <b>“Vision–Language Collaborative Representation Learning for Action Quality Assessment”</b> accepted to <b>IEEE TIP</b>." },
-    { "date": "2025-09-01", "text": "Joined <b>Khalifa University</b>, Abu Dhabi, as a Postdoctoral Fellow." },
-    { "date": "2025-03-01", "text": "Paper <b>“Visual-semantic Alignment Temporal Parsing for Action Quality Assessment”</b> published in <b>IEEE TCSVT</b>." },
-    { "date": "2025-01-01", "text": "Awarded the <b>NSFC Foreign Young Scholars Research Fund</b> (PI)." },
-    { "date": "2024-09-01", "text": "Awarded the honorary title of <b>Sichuan Province Foreign High-Level Talent</b>." }
+    {
+      "date": "2026-12-03",
+      "text": "Paper <b>Dense Mapping:</b> Dense Mapping: Leveraging Semantic Asymmetry for Multi-Modal Prompt Learning <b>International Conference on Intelligent Computing 2026</b>."
+    },
+    {
+      "date": "2026-05-01",
+      "text": "Paper <b>“Learning from Ambiguity”</b> on uncertainty-weighted medical image segmentation accepted to <b>ICIP 2026</b>."
+    },
+    {
+      "date": "2026-01-15",
+      "text": "Paper <b>“Vision–Language Collaborative Representation Learning for Action Quality Assessment”</b> accepted to <b>IEEE TIP</b>."
+    },
+    {
+      "date": "2025-09-01",
+      "text": "Joined <b>Khalifa University</b>, Abu Dhabi, as a Postdoctoral Fellow."
+    },
+    {
+      "date": "2025-03-01",
+      "text": "Paper <b>“Visual-semantic Alignment Temporal Parsing for Action Quality Assessment”</b> published in <b>IEEE TCSVT</b>."
+    },
+    {
+      "date": "2025-01-01",
+      "text": "Awarded the <b>NSFC Foreign Young Scholars Research Fund</b> (PI)."
+    },
+    {
+      "date": "2024-09-01",
+      "text": "Awarded the honorary title of <b>Sichuan Province Foreign High-Level Talent</b>."
+    }
   ],
   "publications": [
-    { "title": "Vision–Language Collaborative Representation Learning for Action Quality Assessment", "authors": "Kumie Gedamu, Yanli Ji, Wangmeng Zuo, Jamal Bentahar, Yang Yang, Jie Shao, Heng Tao Shen", "venue": "IEEE Transactions on Image Processing", "short": "TIP", "year": 2026, "note": "IF 13.7", "image": "", "selected": true, "links": [] },
-    { "title": "Visual-semantic Alignment Temporal Parsing for Action Quality Assessment", "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, Jie Shao, Heng Tao Shen", "venue": "IEEE Transactions on Circuits and Systems for Video Technology", "short": "TCSVT", "year": 2025, "note": "IF 11.1", "image": "", "selected": true, "links": [] },
-    { "title": "Self-supervised Subaction Parsing Network for Semi-supervised Action Quality Assessment", "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, Jie Shao, Heng Tao Shen", "venue": "IEEE Transactions on Image Processing", "short": "TIP", "year": 2024, "note": "IF 13.7", "image": "", "selected": true, "links": [] },
-    { "title": "Fine-Grained Spatio-Temporal Parsing Network for Action Quality Assessment", "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, Jie Shao, Heng Tao Shen", "venue": "IEEE Transactions on Image Processing", "short": "TIP", "year": 2023, "note": "IF 13.7", "image": "", "selected": true, "links": [] },
-    { "title": "Relation-mining Self-attention Network for Skeleton-based Human Action Recognition", "authors": "Kumie Gedamu, Yanli Ji, LingLing Gao, Yang Yang, Heng Tao Shen", "venue": "Pattern Recognition", "short": "PR", "year": 2023, "note": "IF 7.6", "image": "", "selected": true, "links": [] },
-    { "title": "Arbitrary-view Human Action Recognition via Novel-view Action Generation", "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, LingLing Gao, Heng Tao Shen", "venue": "Pattern Recognition", "short": "PR", "year": 2021, "note": "IF 7.6", "image": "", "selected": true, "links": [] },
-    { "title": "Dual-attention Network for View-invariant Action Recognition", "authors": "Kumie Gedamu, Maregu Assefa Habtie, Tewodros Alemu Ayall, Changjun Zhou, Huawen Liu, Abegaz Mohammed Seid, Aiman Erbad", "venue": "Complex & Intelligent Systems", "short": "CAIS", "year": 2023, "note": "IF 5.0", "image": "", "selected": false, "links": [] },
-    { "title": "Spatio-temporal Dual-attention Network for View-invariant Human Action Recognition", "authors": "Kumie Gedamu, Getinet Yilma, Maregu Assefa, Melese Ayalew", "venue": "Proc. Int. Conf. on Digital Image Processing", "short": "ICDIP", "year": 2022, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "Decoupling Representations with Quantized Vectors for Semi-Supervised Action Quality Assessment", "authors": "Lingfeng Ye, Kumie Gedamu, Jie Shao", "venue": "IEEE International Conference on Multimedia and Expo", "short": "ICME", "year": 2025, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "DUCore: Dual Uncertainty-Guided Consistency and Regional Contrastive Learning for Semi-supervised Medical Image Segmentation", "authors": "Maregu Assefa, Muzammal Naseer, Kumie Gedamu, Iyyakutti Iyappan Ganapathi, Syed Sadaf Ali, Mohamed L Seghier, Ernesto Damiani, Naoufel Werghi", "venue": "IEEE Journal of Biomedical and Health Informatics", "short": "JBHI", "year": 2026, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "Learning from Ambiguity: Uncertainty-Weighted Consistency and Structure-Aware Contrastive Objectives for Medical Image Segmentation", "authors": "Maregu Assefa, Divya Velayudhan, Muzammal Naseer, Kumie Gedamu, Iyyakutti Iyappan Ganapathi, Naoufel Werghi", "venue": "IEEE International Conference on Image Processing", "short": "ICIP", "year": 2026, "note": "Accepted", "image": "", "selected": false, "links": [] },
-    { "title": "View-Invariant Human Action Recognition via View Transformation Network (VTN)", "authors": "Lingling Gao, Yanli Ji, Kumie Gedamu, Xiaofeng Zhu, Xing Xu, Heng Tao Shen", "venue": "IEEE Transactions on Multimedia", "short": "TMM", "year": 2022, "note": "IF 9.7", "image": "", "selected": false, "links": [] },
-    { "title": "Self-Supervised Scene-Debiasing for Video Representation Learning via Background Patching", "authors": "Maregu Assefa, Wei Jiang, Kumie Gedamu, Getinet Yilma, Bulbula Kumeda, Melese Ayalew", "venue": "IEEE Transactions on Multimedia", "short": "TMM", "year": 2023, "note": "IF 9.7", "image": "", "selected": false, "links": [] },
-    { "title": "Actor-Aware Self-Supervised Learning for Semi-Supervised Video Representation Learning", "authors": "Maregu Assefa, Wei Jiang, Kumie Gedamu Alemu, Getinet Yilma, Deepak Adhikari, Melese Ayalew, Abegaz Mohammed Seid, Aiman Erbad", "venue": "IEEE Transactions on Circuits and Systems for Video Technology", "short": "TCSVT", "year": 2023, "note": "IF 11.1", "image": "", "selected": false, "links": [] },
-    { "title": "Audio-Visual Contrastive and Consistency Learning for Semi-Supervised Action Recognition", "authors": "Maregu Assefa, Wei Jiang, Jinyu Zhan, Kumie Gedamu, Getinet Yilma, Melese Ayalew, Deepak Adhikari", "venue": "IEEE Transactions on Multimedia", "short": "TMM", "year": 2024, "note": "IF 9.7", "image": "", "selected": false, "links": [] },
-    { "title": "RIA-Net: Realistic Image Animation through Semantic-aware Feature Learning Network", "authors": "Asebe Teka Nega, Kumie Gedamu, Albert Chen, et al.", "venue": "Journal of King Saud University - Computer and Information Sciences", "short": "JKSU-CIS", "year": 2026, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "AMT-Net: Adversarial Motion Transfer Network With Disentangled Shape and Pose for Realistic Image Animation", "authors": "Nega Asebe Teka, Kumie Gedamu, Maregu Assefa, Feidu Akmel, Zhenting Zhou, Weijie Wu, Jianwen Chen", "venue": "IEEE Access", "short": "Access", "year": 2025, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "Multi-level Multi-modal Feature Fusion for Action Recognition in Videos", "authors": "Xinghang Hu, Yanli Ji, Kumie Gedamu", "venue": "ACM MM Workshop on Human-Centric Multimedia Analysis", "short": "ACM MM-W", "year": 2022, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "Actor-Aware Contrastive Learning for Semi-Supervised Action Recognition", "authors": "Maregu Assefa, Wei Jiang, Getinet Yilma, Kumie Gedamu, Melese Ayalew, Mohammed Seid", "venue": "IEEE 34th International Conference on Tools with Artificial Intelligence", "short": "ICTAI", "year": 2022, "note": "CCF-C", "image": "", "selected": false, "links": [] },
-    { "title": "Self-Supervised Representation Learning for Motion Control of Autonomous Vehicles", "authors": "Melese Ayalew, Shijie Zhou, Maregu Assefa, Kumie Gedamu, Getinet Yilma", "venue": "19th International Computer Conference on Wavelet Active Media Technology and Information Processing", "short": "ICCWAMTIP", "year": 2022, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "Attention Augmented Residual Network for Tomato Disease Detection and Classification", "authors": "Getnet Yilma Abawatew, Seid Belay, Kumie Gedamu, Maregu Assefa, Melese Ayalew, Ariyo Oluwasanmi, Zhiguang Qin", "venue": "Turkish Journal of Electrical Engineering and Computer Sciences", "short": "TJEECS", "year": 2021, "note": "IF 1.2", "image": "", "selected": false, "links": [] },
-    { "title": "Attention Augmented Convolutional Neural Network for Fine-grained Plant Disease Classification and Visualization using Stochastic Sample Transformations", "authors": "Getinet Yilma, Zhiguang Qin, Maregu Assefa, Kumie Gedamu, Melese Ayalew", "venue": "5th International Conference on Advances in Image Processing", "short": "ICAIP", "year": 2021, "note": "", "image": "", "selected": false, "links": [] },
-    { "title": "Generation and Transformation Invariant Learning for Tomato Disease Classification", "authors": "Getinet Yilma, Kumie Gedamu, Maregu Assefa, Ariyo Oluwasanmi, Zhiguang Qin", "venue": "IEEE 2nd International Conference on Pattern Recognition and Machine Learning", "short": "PRML", "year": 2021, "note": "", "image": "", "selected": false, "links": [] }
+    {
+      "title": "Vision–Language Collaborative Representation Learning for Action Quality Assessment",
+      "authors": "Kumie Gedamu, Yanli Ji, Wangmeng Zuo, Jamal Bentahar, Yang Yang, Jie Shao, Heng Tao Shen",
+      "venue": "IEEE Transactions on Image Processing",
+      "short": "TIP",
+      "year": 2026,
+      "note": "IF 13.7",
+      "image": "",
+      "selected": true,
+      "links": []
+    },
+    {
+      "title": "Visual-semantic Alignment Temporal Parsing for Action Quality Assessment",
+      "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, Jie Shao, Heng Tao Shen",
+      "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+      "short": "TCSVT",
+      "year": 2025,
+      "note": "IF 11.1",
+      "image": "",
+      "selected": true,
+      "links": []
+    },
+    {
+      "title": "Self-supervised Subaction Parsing Network for Semi-supervised Action Quality Assessment",
+      "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, Jie Shao, Heng Tao Shen",
+      "venue": "IEEE Transactions on Image Processing",
+      "short": "TIP",
+      "year": 2024,
+      "note": "IF 13.7",
+      "image": "",
+      "selected": true,
+      "links": []
+    },
+    {
+      "title": "Fine-Grained Spatio-Temporal Parsing Network for Action Quality Assessment",
+      "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, Jie Shao, Heng Tao Shen",
+      "venue": "IEEE Transactions on Image Processing",
+      "short": "TIP",
+      "year": 2023,
+      "note": "IF 13.7",
+      "image": "",
+      "selected": true,
+      "links": []
+    },
+    {
+      "title": "Relation-mining Self-attention Network for Skeleton-based Human Action Recognition",
+      "authors": "Kumie Gedamu, Yanli Ji, LingLing Gao, Yang Yang, Heng Tao Shen",
+      "venue": "Pattern Recognition",
+      "short": "PR",
+      "year": 2023,
+      "note": "IF 7.6",
+      "image": "",
+      "selected": true,
+      "links": []
+    },
+    {
+      "title": "Arbitrary-view Human Action Recognition via Novel-view Action Generation",
+      "authors": "Kumie Gedamu, Yanli Ji, Yang Yang, LingLing Gao, Heng Tao Shen",
+      "venue": "Pattern Recognition",
+      "short": "PR",
+      "year": 2021,
+      "note": "IF 7.6",
+      "image": "",
+      "selected": true,
+      "links": []
+    },
+    {
+      "title": "Dual-attention Network for View-invariant Action Recognition",
+      "authors": "Kumie Gedamu, Maregu Assefa Habtie, Tewodros Alemu Ayall, Changjun Zhou, Huawen Liu, Abegaz Mohammed Seid, Aiman Erbad",
+      "venue": "Complex & Intelligent Systems",
+      "short": "CAIS",
+      "year": 2023,
+      "note": "IF 5.0",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Spatio-temporal Dual-attention Network for View-invariant Human Action Recognition",
+      "authors": "Kumie Gedamu, Getinet Yilma, Maregu Assefa, Melese Ayalew",
+      "venue": "Proc. Int. Conf. on Digital Image Processing",
+      "short": "ICDIP",
+      "year": 2022,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Decoupling Representations with Quantized Vectors for Semi-Supervised Action Quality Assessment",
+      "authors": "Lingfeng Ye, Kumie Gedamu, Jie Shao",
+      "venue": "IEEE International Conference on Multimedia and Expo",
+      "short": "ICME",
+      "year": 2025,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "DUCore: Dual Uncertainty-Guided Consistency and Regional Contrastive Learning for Semi-supervised Medical Image Segmentation",
+      "authors": "Maregu Assefa, Muzammal Naseer, Kumie Gedamu, Iyyakutti Iyappan Ganapathi, Syed Sadaf Ali, Mohamed L Seghier, Ernesto Damiani, Naoufel Werghi",
+      "venue": "IEEE Journal of Biomedical and Health Informatics",
+      "short": "JBHI",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Learning from Ambiguity: Uncertainty-Weighted Consistency and Structure-Aware Contrastive Objectives for Medical Image Segmentation",
+      "authors": "Maregu Assefa, Divya Velayudhan, Muzammal Naseer, Kumie Gedamu, Iyyakutti Iyappan Ganapathi, Naoufel Werghi",
+      "venue": "IEEE International Conference on Image Processing",
+      "short": "ICIP",
+      "year": 2026,
+      "note": "Accepted",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "View-Invariant Human Action Recognition via View Transformation Network (VTN)",
+      "authors": "Lingling Gao, Yanli Ji, Kumie Gedamu, Xiaofeng Zhu, Xing Xu, Heng Tao Shen",
+      "venue": "IEEE Transactions on Multimedia",
+      "short": "TMM",
+      "year": 2022,
+      "note": "IF 9.7",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Self-Supervised Scene-Debiasing for Video Representation Learning via Background Patching",
+      "authors": "Maregu Assefa, Wei Jiang, Kumie Gedamu, Getinet Yilma, Bulbula Kumeda, Melese Ayalew",
+      "venue": "IEEE Transactions on Multimedia",
+      "short": "TMM",
+      "year": 2023,
+      "note": "IF 9.7",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Actor-Aware Self-Supervised Learning for Semi-Supervised Video Representation Learning",
+      "authors": "Maregu Assefa, Wei Jiang, Kumie Gedamu Alemu, Getinet Yilma, Deepak Adhikari, Melese Ayalew, Abegaz Mohammed Seid, Aiman Erbad",
+      "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+      "short": "TCSVT",
+      "year": 2023,
+      "note": "IF 11.1",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Audio-Visual Contrastive and Consistency Learning for Semi-Supervised Action Recognition",
+      "authors": "Maregu Assefa, Wei Jiang, Jinyu Zhan, Kumie Gedamu, Getinet Yilma, Melese Ayalew, Deepak Adhikari",
+      "venue": "IEEE Transactions on Multimedia",
+      "short": "TMM",
+      "year": 2024,
+      "note": "IF 9.7",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "RIA-Net: Realistic Image Animation through Semantic-aware Feature Learning Network",
+      "authors": "Asebe Teka Nega, Kumie Gedamu, Albert Chen, et al.",
+      "venue": "Journal of King Saud University - Computer and Information Sciences",
+      "short": "JKSU-CIS",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "AMT-Net: Adversarial Motion Transfer Network With Disentangled Shape and Pose for Realistic Image Animation",
+      "authors": "Nega Asebe Teka, Kumie Gedamu, Maregu Assefa, Feidu Akmel, Zhenting Zhou, Weijie Wu, Jianwen Chen",
+      "venue": "IEEE Access",
+      "short": "Access",
+      "year": 2025,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Multi-level Multi-modal Feature Fusion for Action Recognition in Videos",
+      "authors": "Xinghang Hu, Yanli Ji, Kumie Gedamu",
+      "venue": "ACM MM Workshop on Human-Centric Multimedia Analysis",
+      "short": "ACM MM-W",
+      "year": 2022,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Actor-Aware Contrastive Learning for Semi-Supervised Action Recognition",
+      "authors": "Maregu Assefa, Wei Jiang, Getinet Yilma, Kumie Gedamu, Melese Ayalew, Mohammed Seid",
+      "venue": "IEEE 34th International Conference on Tools with Artificial Intelligence",
+      "short": "ICTAI",
+      "year": 2022,
+      "note": "CCF-C",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Self-Supervised Representation Learning for Motion Control of Autonomous Vehicles",
+      "authors": "Melese Ayalew, Shijie Zhou, Maregu Assefa, Kumie Gedamu, Getinet Yilma",
+      "venue": "19th International Computer Conference on Wavelet Active Media Technology and Information Processing",
+      "short": "ICCWAMTIP",
+      "year": 2022,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Attention Augmented Residual Network for Tomato Disease Detection and Classification",
+      "authors": "Getnet Yilma Abawatew, Seid Belay, Kumie Gedamu, Maregu Assefa, Melese Ayalew, Ariyo Oluwasanmi, Zhiguang Qin",
+      "venue": "Turkish Journal of Electrical Engineering and Computer Sciences",
+      "short": "TJEECS",
+      "year": 2021,
+      "note": "IF 1.2",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Attention Augmented Convolutional Neural Network for Fine-grained Plant Disease Classification and Visualization using Stochastic Sample Transformations",
+      "authors": "Getinet Yilma, Zhiguang Qin, Maregu Assefa, Kumie Gedamu, Melese Ayalew",
+      "venue": "5th International Conference on Advances in Image Processing",
+      "short": "ICAIP",
+      "year": 2021,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    },
+    {
+      "title": "Generation and Transformation Invariant Learning for Tomato Disease Classification",
+      "authors": "Getinet Yilma, Kumie Gedamu, Maregu Assefa, Ariyo Oluwasanmi, Zhiguang Qin",
+      "venue": "IEEE 2nd International Conference on Pattern Recognition and Machine Learning",
+      "short": "PRML",
+      "year": 2021,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": []
+    }
   ],
   "experience": [
-    { "period": "Sep 2025 – Present", "role": "Postdoctoral Fellow", "org": "Khalifa University of Science and Technology, Abu Dhabi, UAE" },
-    { "period": "Jul 2022 – Sep 2025", "role": "Researcher", "org": "Sichuan Artificial Intelligence Research Institute (Yibin), UESTC, China" },
-    { "period": "Jul 2022 – May 2025", "role": "Postdoctoral Fellow", "org": "University of Electronic Science and Technology of China (UESTC)" },
-    { "period": "Sep 2015 – Jul 2018", "role": "Lecturer and Researcher", "org": "Adama Science and Technology University, Ethiopia" },
-    { "period": "Sep 2010 – Jul 2012", "role": "Graduate Assistant", "org": "Adama Science and Technology University, Ethiopia" }
+    {
+      "period": "Sep 2025 – Present",
+      "role": "Postdoctoral Fellow",
+      "org": "Khalifa University of Science and Technology, Abu Dhabi, UAE"
+    },
+    {
+      "period": "Jul 2022 – Sep 2025",
+      "role": "Researcher",
+      "org": "Sichuan Artificial Intelligence Research Institute (Yibin), UESTC, China"
+    },
+    {
+      "period": "Jul 2022 – May 2025",
+      "role": "Postdoctoral Fellow",
+      "org": "University of Electronic Science and Technology of China (UESTC)"
+    },
+    {
+      "period": "Sep 2015 – Jul 2018",
+      "role": "Lecturer and Researcher",
+      "org": "Adama Science and Technology University, Ethiopia"
+    },
+    {
+      "period": "Sep 2010 – Jul 2012",
+      "role": "Graduate Assistant",
+      "org": "Adama Science and Technology University, Ethiopia"
+    }
   ],
   "education": [
-    { "period": "2018 – 2022", "degree": "Ph.D. in Computer Science and Technology", "org": "University of Electronic Science and Technology of China (UESTC)", "detail": "Dissertation: Advanced Deep Learning with Attention for Human Action Recognition" },
-    { "period": "2012 – 2015", "degree": "Master of Computer Applications (MCA)", "org": "Andhra University, Visakhapatnam, India", "detail": "Thesis: Detecting and Tracking Multiple Moving Objects for Intelligent Video Surveillance" },
-    { "period": "2007 – 2010", "degree": "B.Sc. in Information Science", "org": "Haramaya University, Ethiopia", "detail": "Best Student Award for graduation project" }
+    {
+      "period": "2018 – 2022",
+      "degree": "Ph.D. in Computer Science and Technology",
+      "org": "University of Electronic Science and Technology of China (UESTC)",
+      "detail": "Dissertation: Advanced Deep Learning with Attention for Human Action Recognition"
+    },
+    {
+      "period": "2012 – 2015",
+      "degree": "Master of Computer Applications (MCA)",
+      "org": "Andhra University, Visakhapatnam, India",
+      "detail": "Thesis: Detecting and Tracking Multiple Moving Objects for Intelligent Video Surveillance"
+    },
+    {
+      "period": "2007 – 2010",
+      "degree": "B.Sc. in Information Science",
+      "org": "Haramaya University, Ethiopia",
+      "detail": "Best Student Award for graduation project"
+    }
   ],
   "projects": [
-    { "period": "2025 – 2026", "title": "Research on Advanced Learning for Action Quality Assessment and Video Representation", "funder": "National Natural Science Foundation of China (NSFC), Foreign Young Scholars Research Fund — W2433164", "role": "PI" },
-    { "period": "2024 – 2026", "title": "Research on Advanced Learning Methods for Action Quality Assessment and Their Applications", "funder": "Sichuan Provincial Department of Science and Technology — 2024JDHJ0059", "role": "PI" },
-    { "period": "2023 – 2024", "title": "Advanced Video Representation Learning and Action Quality Assessment", "funder": "Ministry of Science and Technology of China, Foreign Young Talent Program — QN2023036003L", "role": "PI" }
+    {
+      "period": "2025 – 2026",
+      "title": "Research on Advanced Learning for Action Quality Assessment and Video Representation",
+      "funder": "National Natural Science Foundation of China (NSFC), Foreign Young Scholars Research Fund — W2433164",
+      "role": "PI"
+    },
+    {
+      "period": "2024 – 2026",
+      "title": "Research on Advanced Learning Methods for Action Quality Assessment and Their Applications",
+      "funder": "Sichuan Provincial Department of Science and Technology — 2024JDHJ0059",
+      "role": "PI"
+    },
+    {
+      "period": "2023 – 2024",
+      "title": "Advanced Video Representation Learning and Action Quality Assessment",
+      "funder": "Ministry of Science and Technology of China, Foreign Young Talent Program — QN2023036003L",
+      "role": "PI"
+    }
   ],
   "awards": [
-    { "year": "2024", "text": "Foreign High-Level Talent, Sichuan Province (Sichuan AI Research Institute, Yibin)" },
-    { "year": "2021/2022", "text": "2nd Prize, Academic Achievement Award during PhD study, UESTC" },
-    { "year": "2018 – 2022", "text": "Full UESTC Scholarship" },
-    { "year": "2012 – 2015", "text": "Full Master's Scholarship, Ethiopian and Indian Governments" }
+    {
+      "year": "2024",
+      "text": "Foreign High-Level Talent, Sichuan Province (Sichuan AI Research Institute, Yibin)"
+    },
+    {
+      "year": "2021/2022",
+      "text": "2nd Prize, Academic Achievement Award during PhD study, UESTC"
+    },
+    {
+      "year": "2018 – 2022",
+      "text": "Full UESTC Scholarship"
+    },
+    {
+      "year": "2012 – 2015",
+      "text": "Full Master's Scholarship, Ethiopian and Indian Governments"
+    }
   ],
   "service": [
-    { "category": "Journal Reviewer", "text": "Pattern Recognition, IEEE TCSVT, IEEE TMM, Multimedia Systems, Signal, Image and Video Processing" },
-    { "category": "Conference Reviewer", "text": "NeurIPS, ICLR, ICML, AAAI, ACM MM, ACM MM Asia" }
-  ]
+    {
+      "category": "Journal Reviewer",
+      "text": "Pattern Recognition, IEEE TCSVT, IEEE TMM, Multimedia Systems, Signal, Image and Video Processing"
+    },
+    {
+      "category": "Conference Reviewer",
+      "text": "NeurIPS, ICLR, ICML, AAAI, ACM MM, ACM MM Asia"
+    }
+  ],
+  "updated": "2026-12-03"
 }
