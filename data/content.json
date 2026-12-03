@@ -38,12 +38,27 @@
   },
   "news": [
     {
+      "id": "mx757oqf8r4z",
+      "date": "2026-12-03",
+      "text": "New paper <b>“SBHA: A Scalable Benchmark for Hallucination Attacks in Large Vision-Language Models”</b> accepted to <b>ADC</b>.",
+      "autotext": true,
+      "paper": {
+        "title": "SBHA: A Scalable Benchmark for Hallucination Attacks in Large Vision-Language Models",
+        "authors": "Dongdong Liu, Xin Man, Kumie Gedamu , Jie Shao",
+        "venue": "The 37th Australasian Database Conference",
+        "short": "ADC",
+        "year": 2026,
+        "url": ""
+      }
+    },
+    {
       "date": "2026-09-03",
       "text": "Paper <b>REFORM-3D:</b>  A Representation-Centric Evaluation Framework for 3D Medical Vision Foundation Models <b>Advances in Neural Information Processing Systems (NeurIPS)</b>."
     },
     {
       "date": "2026-07-15",
-      "text": "Paper <b>Dense Mapping:</b> Dense Mapping: Leveraging Semantic Asymmetry for Multi-Modal Prompt Learning <b>International Conference on Intelligent Computing 2026</b>."
+      "text": "Paper <b>Dense Mapping:</b> Dense Mapping: Leveraging Semantic Asymmetry for Multi-Modal Prompt Learning <b>International Conference on Intelligent Computing 2026</b>.",
+      "id": "mx74vqw53gj3"
     },
     {
       "date": "2026-05-01",
@@ -71,6 +86,18 @@
     }
   ],
   "publications": [
+    {
+      "title": "SBHA: A Scalable Benchmark for Hallucination Attacks in Large Vision-Language Models",
+      "authors": "Dongdong Liu, Xin Man, Kumie Gedamu , Jie Shao",
+      "venue": "The 37th Australasian Database Conference",
+      "short": "ADC",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": [],
+      "news_id": "mx757oqf8r4z"
+    },
     {
       "title": "Vision–Language Collaborative Representation Learning for Action Quality Assessment",
       "authors": "Kumie Gedamu, Yanli Ji, Wangmeng Zuo, Jamal Bentahar, Yang Yang, Jie Shao, Heng Tao Shen",
