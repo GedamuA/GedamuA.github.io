@@ -28,6 +28,10 @@
   "news": [
     {
       "date": "2026-12-03",
+      "text": ""
+    },
+    {
+      "date": "2026-07-15",
       "text": "Paper <b>Dense Mapping:</b> Dense Mapping: Leveraging Semantic Asymmetry for Multi-Modal Prompt Learning <b>International Conference on Intelligent Computing 2026</b>."
     },
     {
@@ -62,8 +66,8 @@
       "venue": "IEEE Transactions on Image Processing",
       "short": "TIP",
       "year": 2026,
-      "note": "IF 13.7",
-      "image": "",
+      "note": "IF 15.3",
+      "image": "https://ieeexplore.ieee.org/document/11483291",
       "selected": true,
       "links": []
     },
