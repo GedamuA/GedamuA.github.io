@@ -40,7 +40,7 @@ const SECTIONS = {
 const strip = (h) => String(h || "").replace(/<[^>]*>/g, "");
 
 // ---------- state ----------
-let data = null, sha = null, dirty = false, current = "news", filter = "";
+let data = null, sha = null, connError = "", dirty = false, current = "news", filter = "";
 const gh = {
   get repo() { return localStorage.getItem("gh_repo") || guessRepo(); },
   get branch() { return localStorage.getItem("gh_branch") || "main"; },
@@ -54,7 +54,7 @@ function guessRepo() {
 function setDirty(v = true) {
   dirty = v;
   const s = $("status");
-  s.textContent = v ? "Unsaved changes" : (sha ? "In sync with GitHub" : "Loaded local copy");
+  s.textContent = v ? "Unsaved changes" : sha ? "Connected · in sync with GitHub" : connError ? "GitHub not connected: " + connError : "Not connected to GitHub (add a token)";
   s.className = "status" + (v ? " dirty" : "");
   if (v) localStorage.setItem("draft", JSON.stringify(data));
 }
@@ -62,7 +62,7 @@ window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault()
 
 function toast(msg, err) {
   const t = $("toast"); t.textContent = msg; t.className = "show" + (err ? " err" : "");
-  clearTimeout(t._h); t._h = setTimeout(() => (t.className = ""), err ? 6000 : 2500);
+  clearTimeout(t._h); t._h = setTimeout(() => (t.className = ""), err ? 15000 : 2500);
 }
 
 // ---------- GitHub API ----------
@@ -73,8 +73,17 @@ async function api(path, opts = {}) {
   const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/${path}`, {
     ...opts, headers: { Authorization: `Bearer ${gh.token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) },
   });
-  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`${r.status} ${j.message || r.statusText}`); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`${r.status} ${j.message || r.statusText}. ${hint(r.status, opts.method)}`); }
   return r.json();
+}
+function hint(status, method) {
+  if (status === 401) return "The token is wrong or expired: copy it again (starts with github_pat_ or ghp_) with no extra spaces.";
+  if (status === 404) return `The token cannot see the repo "${gh.repo}". Check the repo name, and in the token's settings choose "Only select repositories" → ${gh.repo.split("/")[1] || "your repo"}.`;
+  if (status === 403) return method === "PUT"
+    ? 'The token cannot write: in its settings set Repository permissions → Contents to "Read and write".'
+    : 'The token lacks permission: set Repository permissions → Contents to "Read and write".';
+  if (status === 409) return "The file changed on GitHub since you loaded it: press Save & reload from GitHub.";
+  return "";
 }
 async function getSha(path) {
   try { return (await api(`${path}?ref=${gh.branch}`)).sha; } catch (e) { if (e.message.startsWith("404")) return null; throw e; }
@@ -86,6 +95,7 @@ async function putFile(path, base64, message) {
 
 // ---------- load / save ----------
 async function load() {
+  connError = "";
   try {
     if (gh.token) {
       const f = await api(`${DATA_PATH}?ref=${gh.branch}`);
@@ -94,7 +104,9 @@ async function load() {
       data = await (await fetch(DATA_PATH + "?v=" + Date.now())).json(); sha = null;
     }
   } catch (e) {
-    toast("Could not load from GitHub (" + e.message + "). Using the local copy.", true);
+    const msg = e instanceof TypeError ? `Network error (${e.message}). Check the token has no stray characters, and that your network allows api.github.com.` : e.message;
+    connError = msg.split(".")[0];
+    toast("Could not load from GitHub: " + msg + " (Showing the copy from the website instead.)", true);
     data = await (await fetch(DATA_PATH + "?v=" + Date.now())).json(); sha = null;
   }
   const draft = localStorage.getItem("draft");
@@ -115,7 +127,7 @@ async function publish() {
     sha = res.content.sha; localStorage.removeItem("draft"); setDirty(false);
     toast("Published! GitHub Pages usually updates within a minute.");
   } catch (e) {
-    toast("Publish failed: " + e.message + (e.message.startsWith("409") ? " — someone else changed the file; reload first." : ""), true);
+    toast("Publish failed: " + e.message, true);
   } finally { btn.disabled = false; btn.textContent = "Publish to GitHub"; }
 }
 
