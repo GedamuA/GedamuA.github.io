@@ -13,6 +13,7 @@ const SECTIONS = {
     { key: "photo", label: "Photo", type: "image" },
     { key: "bio", label: "Bio (blank line = new paragraph; <b>, <i>, <a> allowed)", type: "textarea", wide: true, tall: true },
     { key: "interests", label: "Research interests (comma-separated)", type: "csv", wide: true },
+    { key: "aliases", label: "Your name as written in author lists (comma-separated; used for bolding and Scholar matching)", type: "csv", wide: true },
     LINKS ] },
   news: { label: "News", addTop: true, sortBy: "date", summary: (x) => `${x.date || ""} — ${strip(x.text).slice(0, 80)}`,
     blank: () => ({ date: today(), text: "" }), fields: [
@@ -25,6 +26,7 @@ const SECTIONS = {
       { key: "venue", label: "Venue (full)", wide: true }, { key: "short", label: "Venue short (e.g. TIP)" },
       { key: "year", label: "Year", type: "number" }, { key: "note", label: "Note (IF, Oral, Accepted…)" },
       { key: "selected", label: "Highlight as selected", type: "check" },
+      { key: "citations", label: "Citations (auto from Scholar)", type: "number" }, { key: "scholar_url", label: "Scholar page (auto)" },
       { key: "image", label: "Thumbnail", type: "image", wide: true }, LINKS ] },
   projects: { label: "Grants / Projects", summary: (x) => x.title, blank: () => ({ period: "", title: "", funder: "", role: "PI" }),
     fields: [{ key: "period", label: "Period" }, { key: "role", label: "Role" }, { key: "title", label: "Title", wide: true }, { key: "funder", label: "Funder / grant no.", wide: true }] },
@@ -254,3 +256,21 @@ $("gh-save").onclick = () => {
 $("btn-publish").onclick = publish;
 $("btn-download").onclick = download;
 load();
+
+// Trigger the "Sync Google Scholar" GitHub Action right away (it also runs daily on its own).
+$("btn-sync").onclick = async () => {
+  if (!gh.token) { toast("Add your GitHub token first.", true); return; }
+  if (dirty && !confirm("Publish or download your unsaved edits first — the sync will reload content from GitHub. Continue anyway?")) return;
+  const btn = $("btn-sync"); btn.disabled = true; btn.textContent = "Syncing…";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${gh.repo}/actions/workflows/scholar-sync.yml/dispatches`, {
+      method: "POST", headers: { Authorization: `Bearer ${gh.token}`, Accept: "application/vnd.github+json" },
+      body: JSON.stringify({ ref: gh.branch }),
+    });
+    if (r.status === 403 || r.status === 404) throw new Error(`${r.status}. Give the token Repository permissions → Actions: "Read and write" (it currently only has Contents).`);
+    if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({}))).message || ""}`);
+    toast("Scholar sync started. It takes about 1 minute; this page reloads the content when done.");
+    setTimeout(() => { if (!dirty) load(); }, 75000);
+  } catch (e) { toast("Could not start sync: " + e.message, true); }
+  finally { setTimeout(() => { btn.disabled = false; btn.textContent = "↻ Sync Scholar now"; }, 75000); }
+};

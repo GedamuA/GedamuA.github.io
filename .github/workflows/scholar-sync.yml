@@ -1,0 +1,47 @@
+name: Sync Google Scholar
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC (07:17 Abu Dhabi)
+  workflow_dispatch:         # "Run workflow" button / dashboard "Sync now"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scholar-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Scholar and update data/content.json
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python scripts/sync_scholar.py
+
+      - name: Commit changes
+        id: commit
+        run: |
+          if git diff --quiet; then echo "No changes to commit."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "scholar-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/content.json
+          git commit -m "Sync from Google Scholar ($(date -u +%F))"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own."

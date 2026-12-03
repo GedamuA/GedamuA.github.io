@@ -41,22 +41,32 @@ function render(d) {
 
   // Publications
   const me = (p.name || "").split(" ").slice(0, 2).join(" ");
-  const meRe = new RegExp("(" + [p.name, me].filter(Boolean).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+  const aliases = [...new Set([p.name, me, ...(p.aliases || [])].filter(Boolean))].sort((a, b) => b.length - a.length);
+  const meRe = new RegExp("(" + aliases.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g");
+  const st = p.scholar_stats;
+  if (st) $("scholar-stats").innerHTML =
+    `<span><b>${st.citations}</b> citations</span><span>h-index <b>${st.h_index}</b></span><span>i10-index <b>${st.i10_index}</b></span>` +
+    (d.scholar?.last_sync ? `<small>Auto-synced from Google Scholar · ${esc(d.scholar.last_sync)}</small>` : "");
+  const linksOf = (x) => [...(x.links || []).filter((l) => l.url), ...(x.scholar_url ? [{ label: "Scholar", url: x.scholar_url }] : [])];
   const pubs = [...(d.publications || [])].sort((a, b) => (b.year || 0) - (a.year || 0));
-  const pubHTML = (x) => `
+  const pubHTML = (x) => {
+    const links = linksOf(x);
+    const showShort = x.short && !(x.venue || "").includes(`(${x.short})`);
+    return `
     <div class="pub${x.selected ? " hl" : ""}">
-      <div class="thumb">${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : `<span class="badge">${esc(x.short || "")}</span>`}</div>
+      <div class="thumb">${/\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(x.image || "") ? `<img src="${esc(x.image)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=badge>${esc(x.short || "")}</span>'">` : `<span class="badge">${esc(x.short || "")}</span>`}</div>
       <div>
-        <div class="title">${x.links?.[0]?.url ? `<a href="${esc(x.links[0].url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</div>
+        <div class="title">${links[0] ? `<a href="${esc(links[0].url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</div>
         <div class="authors">${esc(x.authors).replace(meRe, "<b>$1</b>")}</div>
-        <div class="venue">${esc(x.venue)}${x.short ? ` (<b>${esc(x.short)}</b>)` : ""}, ${esc(x.year)}${x.note ? `<span class="note">${esc(x.note)}</span>` : ""}</div>
-        ${(x.links || []).length ? `<div class="plinks">${x.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">[${esc(l.label)}]</a>`).join("")}</div>` : ""}
+        <div class="venue">${esc(x.venue)}${showShort ? ` (<b>${esc(x.short)}</b>)` : ""}${x.year ? ", " + esc(x.year) : ""}${x.note ? `<span class="note">${esc(x.note)}</span>` : ""}</div>
+        <div class="plinks">${x.citations ? `<span class="cites">Cited by ${esc(x.citations)}</span>` : ""}${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">[${esc(l.label)}]</a>`).join("")}</div>
       </div>
     </div>`;
+  };
   const drawPubs = (f) => {
     let list = pubs;
     if (f === "selected") list = pubs.filter((x) => x.selected);
-    if (f === "first") list = pubs.filter((x) => (x.authors || "").trim().startsWith(me));
+    if (f === "first") list = pubs.filter((x) => aliases.some((a) => (x.authors || "").trim().startsWith(a)));
     $("pub-list").innerHTML = list.map(pubHTML).join("") || '<p class="muted">No publications.</p>';
   };
   document.querySelectorAll(".filters button").forEach((b) => b.onclick = () => {

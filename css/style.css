@@ -109,3 +109,10 @@ footer { margin: 50px 0 30px; padding-top: 16px; border-top: 1px solid var(--lin
   .timeline li, .news li { flex-direction: column; gap: 0; }
   .timeline .period, .news .date { flex-basis: auto; }
 }
+
+.stats { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin: 0 0 10px; }
+.stats span { background: var(--accent-soft); color: var(--accent); padding: 3px 12px; border-radius: 8px; font-size: 14px; }
+.stats b { font-size: 16px; }
+.stats small { color: var(--muted); font-size: 12px; }
+.pub .cites { color: var(--muted); margin-right: 12px; }
+.pub .plinks:empty { display: none; }
