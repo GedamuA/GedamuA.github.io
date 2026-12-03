@@ -27,6 +27,10 @@
   },
   "news": [
     {
+      "date": "2026-09-03",
+      "text": "Paper <b>REFORM-3D:</b>  A Representation-Centric Evaluation Framework for 3D Medical Vision Foundation Models <b>Advances in Neural Information Processing Systems (NeurIPS)</b>."
+    },
+    {
       "date": "2026-07-15",
       "text": "Paper <b>Dense Mapping:</b> Dense Mapping: Leveraging Semantic Asymmetry for Multi-Modal Prompt Learning <b>International Conference on Intelligent Computing 2026</b>."
     },
