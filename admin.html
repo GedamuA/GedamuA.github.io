@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>Website Dashboard</strong>
+    <span id="status" class="status">Loading…</span>
+    <span class="spacer"></span>
+    <a href="index.html" target="_blank">View site ↗</a>
+    <button id="btn-download" class="ghost">Download JSON</button>
+    <button id="btn-publish" class="primary">Publish to GitHub</button>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <nav id="tabs"></nav>
+      <div class="gh">
+        <h4>GitHub connection</h4>
+        <label>Repository <input id="gh-repo" placeholder="GedamuA/GedamuA.github.io"></label>
+        <label>Branch <input id="gh-branch" placeholder="main"></label>
+        <label>Access token <input id="gh-token" type="password" placeholder="github_pat_…"></label>
+        <button id="gh-save" class="ghost small">Save &amp; reload from GitHub</button>
+        <p class="hint">The token is kept only in this browser (localStorage). Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> with <i>Contents: Read and write</i> on your site repo only.</p>
+      </div>
+    </aside>
+    <main id="panel"></main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
