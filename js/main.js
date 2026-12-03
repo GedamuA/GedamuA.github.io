@@ -92,5 +92,5 @@ function render(d) {
     if (!arr || !arr.length) { $(id).hidden = true; document.querySelector(`.navlinks a[href="#${id}"]`)?.remove(); }
   });
 
-  $("footer-text").textContent = `© ${new Date().getFullYear()} ${p.name || ""}.` + (d.updated ? ` Last updated ${d.updated}.` : "");
+  $("footer-text").textContent = `© ${new Date().getFullYear()} ${p.name || ""}.`;
 }

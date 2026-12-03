@@ -16,8 +16,12 @@ const SECTIONS = {
     { key: "aliases", label: "Your name as written in author lists (comma-separated; used for bolding and Scholar matching)", type: "csv", wide: true },
     LINKS ] },
   news: { label: "News", addTop: true, sortBy: "date", summary: (x) => `${x.date || ""} — ${strip(x.text).slice(0, 80)}`,
-    blank: () => ({ date: today(), text: "" }), fields: [
+    blank: () => ({ id: newId(), date: today(), text: "" }),
+    blankPaper: () => ({ id: newId(), date: today(), text: "", autotext: true,
+      paper: { title: "", authors: "", venue: "", short: "", year: new Date().getFullYear(), url: "" } }),
+    fields: [
       { key: "date", label: "Date", type: "date" },
+      { key: "paper", label: "Paper (also listed under Publications)", type: "paper", wide: true },
       { key: "text", label: "Text (HTML allowed, e.g. <b>TIP</b>, <a href=\"…\">link</a>)", type: "textarea", wide: true, preview: true } ] },
   publications: { label: "Publications", addTop: true, summary: (x) => `${x.year || ""} · ${x.short || ""} — ${x.title || "(untitled)"}`,
     blank: () => ({ title: "", authors: "", venue: "", short: "", year: new Date().getFullYear(), note: "", image: "", selected: false, links: [] }),
@@ -42,7 +46,78 @@ const SECTIONS = {
 const strip = (h) => String(h || "").replace(/<[^>]*>/g, "");
 
 // ---------- state ----------
-let data = null, sha = null, connError = "", dirty = false, current = "news", filter = "";
+// `base` = the content as last loaded from / published to GitHub. Edits are merged against it,
+// so changes made elsewhere meanwhile (e.g. the Scholar sync) are kept instead of overwritten.
+let data = null, base = null, sha = null, connError = "", dirty = false, current = "news", filter = "";
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const normT = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+// ---------- 3-way merge (base → local edits, base → remote changes) ----------
+const ID = { publications: (x) => normT(x.title), news: (x) => x.id || x.date + "|" + normT(strip(x.text)) };
+const idOf = (k, x) => (ID[k] || JSON.stringify)(x);
+function mergeObj(b, l, r) {
+  const out = {};
+  for (const key of new Set([...Object.keys(r || {}), ...Object.keys(l || {})])) {
+    if (!(key in (l || {}))) out[key] = r[key];
+    else if (!(key in (r || {}))) out[key] = l[key];
+    else if (b && same(l[key], b[key])) out[key] = r[key];   // not edited here → take GitHub's
+    else out[key] = l[key];
+  }
+  return out;
+}
+function mergeList(k, b, l, r) {
+  const map = (arr) => new Map((arr || []).map((x) => [idOf(k, x), x]));
+  const B = b ? map(b) : null, L = map(l), R = map(r), out = [];
+  for (const x of l) {
+    const id = idOf(k, x), bx = B?.get(id), rx = R.get(id);
+    if (B && bx && !rx && same(bx, x)) continue;              // deleted on GitHub, untouched here
+    out.push(rx && typeof x === "object" ? mergeObj(bx || null, x, rx) : x);
+  }
+  for (const rx of r) { const id = idOf(k, rx); if (!L.has(id) && !(B && B.has(id))) out.push(rx); }  // added on GitHub
+  return out;
+}
+function mergeData(b, l, r) {
+  const out = {};
+  for (const key of new Set([...Object.keys(r), ...Object.keys(l)])) {
+    const bv = b ? b[key] : undefined, lv = l[key], rv = r[key];
+    if (Array.isArray(lv) && Array.isArray(rv)) out[key] = mergeList(key, Array.isArray(bv) ? bv : null, lv, rv);
+    else if (lv && rv && typeof lv === "object" && typeof rv === "object") out[key] = mergeObj(bv && typeof bv === "object" ? bv : null, lv, rv);
+    else if (!(key in l)) out[key] = rv;
+    else if (!(key in r)) out[key] = lv;
+    else out[key] = b && same(lv, bv) ? rv : lv;
+  }
+  return out;
+}
+
+// ---------- news ↔ publications ----------
+function paperNewsText(p) {
+  const t = p.url ? `<a href="${esc(p.url)}">${esc(p.title)}</a>` : esc(p.title);
+  const v = p.short || p.venue;
+  return `New paper <b>“${t}”</b>${v ? ` accepted to <b>${esc(v)}</b>` : ""}.`;
+}
+// Make sure every news item that describes a paper has a matching entry in Publications.
+function linkPapers() {
+  let created = 0;
+  for (const n of data.news || []) {
+    const p = n.paper;
+    if (!p || !p.title || !p.title.trim()) continue;
+    n.id ||= newId();
+    let pub = data.publications.find((x) => x.news_id === n.id) || data.publications.find((x) => normT(x.title) === normT(p.title));
+    if (!pub) { pub = SECTIONS.publications.blank(); data.publications.unshift(pub); created++; }
+    pub.news_id = n.id;
+    pub.title = p.title.trim();
+    for (const k of ["authors", "venue", "short"]) if (p[k]) pub[k] = p[k];
+    if (p.year) pub.year = p.year;
+    if (p.url) {
+      pub.links ||= [];
+      const l = pub.links.find((x) => /paper/i.test(x.label));
+      if (l) l.url = p.url; else pub.links.unshift({ label: "Paper", url: p.url });
+    }
+  }
+  return created;
+}
 const gh = {
   get repo() { return localStorage.getItem("gh_repo") || guessRepo(); },
   get branch() { return localStorage.getItem("gh_branch") || "main"; },
@@ -58,7 +133,7 @@ function setDirty(v = true) {
   const s = $("status");
   s.textContent = v ? "Unsaved changes" : sha ? "Connected · in sync with GitHub" : connError ? "GitHub not connected: " + connError : "Not connected to GitHub (add a token)";
   s.className = "status" + (v ? " dirty" : "");
-  if (v) localStorage.setItem("draft", JSON.stringify(data));
+  if (v) localStorage.setItem("draft", JSON.stringify({ v: 2, base, data }));
 }
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -111,11 +186,17 @@ async function load() {
     toast("Could not load from GitHub: " + msg + " (Showing the copy from the website instead.)", true);
     data = await (await fetch(DATA_PATH + "?v=" + Date.now())).json(); sha = null;
   }
-  const draft = localStorage.getItem("draft");
-  if (draft && draft !== JSON.stringify(data) && confirm("You have unpublished edits saved in this browser. Restore them?")) {
-    data = JSON.parse(draft); setDirty(true);
-  } else { localStorage.removeItem("draft"); setDirty(false); }
   for (const k of Object.keys(SECTIONS)) if (!data[k]) data[k] = SECTIONS[k].single ? {} : [];
+  base = clone(data);
+  // A saved draft is merged on top of the fresh copy, so newer GitHub changes are never thrown away.
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem("draft") || "null"); } catch {}
+  if (draft) {
+    const merged = draft.v === 2 ? mergeData(draft.base, draft.data, data) : mergeData(null, draft, data);
+    if (!same(merged, data) && confirm("You have unpublished edits saved in this browser. Restore them? (Newer changes on GitHub are kept.)")) {
+      data = merged; setDirty(true);
+    } else { localStorage.removeItem("draft"); setDirty(false); }
+  } else setDirty(false);
   renderTabs(); renderPanel();
 }
 
@@ -123,11 +204,17 @@ async function publish() {
   if (!gh.token) { toast("Add your GitHub token in the left panel first (or use Download JSON).", true); return; }
   const btn = $("btn-publish"); btn.disabled = true; btn.textContent = "Publishing…";
   try {
-    if (!sha) sha = await getSha(DATA_PATH);
-    data.updated = today();
-    const res = await putFile(DATA_PATH, b64encode(JSON.stringify(data, null, 2) + "\n"), `Update site content (${today()})`);
-    sha = res.content.sha; localStorage.removeItem("draft"); setDirty(false);
-    toast("Published! GitHub Pages usually updates within a minute.");
+    const added = linkPapers();
+    // Always start from what is on GitHub right now and merge our edits into it.
+    const f = await api(`${DATA_PATH}?ref=${gh.branch}`);
+    const remote = JSON.parse(b64decode(f.content));
+    const out = f.sha === sha && base ? data : mergeData(base, data, remote);
+    sha = f.sha;
+    out.updated = today();
+    const res = await putFile(DATA_PATH, b64encode(JSON.stringify(out, null, 2) + "\n"), `Update site content (${today()})`);
+    data = out; base = clone(out); sha = res.content.sha;
+    localStorage.removeItem("draft"); setDirty(false); renderTabs(); renderPanel();
+    toast("Published!" + (added ? ` ${added} paper(s) from News added to Publications.` : "") + " The site updates within a minute.");
   } catch (e) {
     toast("Publish failed: " + e.message, true);
   } finally { btn.disabled = false; btn.textContent = "Publish to GitHub"; }
@@ -174,6 +261,14 @@ function fieldHTML(f, v, idx) {
       return `<div class="${cls} sublist"><span>${esc(f.label)} <small>(e.g. Paper, Code, Project)</small></span>${(v || []).map((l, j) =>
         `<div class="subrow"><input data-link="${j}" data-part="label" value="${esc(l.label)}" placeholder="Label"><input data-link="${j}" data-part="url" value="${esc(l.url)}" placeholder="https://…"><button class="small danger" data-dellink="${j}">✕</button></div>`).join("")}
         <button class="small" data-addlink="1">+ Add link</button></div>`;
+    case "paper": {
+      if (!v) return "";
+      const pf = [["title", "Paper title", "wide"], ["authors", "Authors (comma-separated)", "wide"], ["venue", "Venue (full)", "wide"],
+                  ["short", "Venue short (e.g. TIP)", ""], ["year", "Year", ""], ["url", "Paper link (optional)", ""]];
+      return `<div class="${cls} paperbox"><span>📄 ${esc(f.label)}</span><div class="row">${pf.map(([k, label, w]) =>
+        `<label class="field ${w}"><span>${label}</span><input data-paper="${k}" ${k === "year" ? 'type="number"' : ""} value="${esc(v[k])}"></label>`).join("")}</div>
+        <button class="small danger" data-unlink="1">Remove paper from this news</button></div>`;
+    }
     default:
       return `<label class="${cls}"><span>${esc(f.label)}</span><input id="${id}" data-key="${f.key}" type="${f.type || "text"}" value="${esc(v)}"></label>`;
   }
@@ -183,6 +278,7 @@ function itemHTML(sec, obj, i, n) {
   const tools = sec.single ? "" : `<div class="tools">
       <button class="small" data-act="up" ${i === 0 ? "disabled" : ""}>↑</button>
       <button class="small" data-act="down" ${i === n - 1 ? "disabled" : ""}>↓</button>
+      ${current === "news" && !obj.paper ? '<button class="small" data-act="linkpaper">📄 This news is about a paper</button>' : ""}
       <button class="small danger" data-act="del">Delete</button></div>`;
   const summary = sec.summary ? `<div class="summary">${esc(sec.summary(obj) || "(new)")}</div>` : "";
   return `<div class="item" data-i="${i}">${summary}<div class="row">${sec.fields.map((f) => fieldHTML(f, obj[f.key], i)).join("")}</div>${tools}</div>`;
@@ -199,9 +295,11 @@ function renderPanel() {
     panel.innerHTML = `<div class="panel-head"><h2>${sec.label}</h2>
       ${list.length > 6 ? `<input id="search" placeholder="Search…" value="${esc(filter)}">` : ""}
       ${sec.sortBy ? `<button class="small" id="sort">Sort by ${sec.sortBy}</button>` : ""}
+      ${sec.blankPaper ? '<button class="primary" id="addpaper">+ Add paper news</button>' : ""}
       <button class="primary" id="add">+ Add</button></div>` +
       (shown.map(([x, i]) => itemHTML(sec, x, i, list.length)).join("") || `<p>No entries yet.</p>`);
     $("add").onclick = () => { const b = sec.blank(); sec.addTop ? list.unshift(b) : list.push(b); filter = ""; setDirty(); renderTabs(); renderPanel(); panel.querySelector(".item input, .item textarea")?.focus(); };
+    $("addpaper") && ($("addpaper").onclick = () => { list.unshift(sec.blankPaper()); filter = ""; setDirty(); renderTabs(); renderPanel(); panel.querySelector("[data-paper=title]")?.focus(); });
     $("sort") && ($("sort").onclick = () => { list.sort((a, b) => String(b[sec.sortBy]).localeCompare(String(a[sec.sortBy]))); setDirty(); renderPanel(); });
     const s = $("search"); if (s) { s.oninput = () => { filter = s.value; renderPanel(); const n = $("search"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }; }
   }
@@ -221,11 +319,29 @@ function bindItems(sec) {
         else if (inp.dataset.csv) obj[k] = inp.value.split(",").map((s) => s.trim()).filter(Boolean);
         else if (inp.type === "number") obj[k] = inp.value === "" ? "" : +inp.value;
         else obj[k] = inp.value;
+        if (k === "text" && obj.paper) obj.autotext = false;   // user wrote their own wording
         const pv = inp.parentElement.querySelector(".preview"); if (pv) pv.innerHTML = inp.value;
         const img = inp.parentElement.querySelector("img"); if (img) img.src = inp.value;
         refreshSummary(); setDirty();
       });
     });
+    el.querySelectorAll("[data-paper]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const k = inp.dataset.paper;
+        obj.paper[k] = k === "year" ? (inp.value === "" ? "" : +inp.value) : inp.value;
+        if (obj.autotext !== false || !obj.text) {
+          obj.text = paperNewsText(obj.paper);
+          const ta = el.querySelector('textarea[data-key="text"]'); if (ta) ta.value = obj.text;
+          const pv = el.querySelector(".preview"); if (pv) pv.innerHTML = obj.text;
+        }
+        refreshSummary(); setDirty();
+      });
+      inp.addEventListener("change", () => { if (linkPapers()) toast("Added to Publications."); renderTabs(); setDirty(); });
+    });
+    el.querySelectorAll("[data-unlink]").forEach((b) => (b.onclick = () => {
+      if (!confirm("Unlink the paper from this news item? (The publication itself stays.)")) return;
+      delete obj.paper; delete obj.autotext; setDirty(); renderPanel();
+    }));
     el.querySelectorAll("[data-upload]").forEach((inp) => (inp.onchange = async () => {
       if (!inp.files[0]) return;
       try { const path = await uploadImage(inp.files[0]); if (path) { obj[inp.dataset.upload] = path; setDirty(); renderPanel(); } }
@@ -237,6 +353,13 @@ function bindItems(sec) {
     el.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
       const list = data[current];
       if (b.dataset.act === "del") { if (!confirm("Delete this entry?")) return; list.splice(i, 1); }
+      if (b.dataset.act === "linkpaper") {
+        // Pre-fill the title from the news wording; the user corrects it if needed.
+        const guess = strip(obj.text).replace(/^\s*(new\s+)?paper\s*/i, "").replace(/[“”"]/g, "").split(/\s+(accepted|published|in)\s+/i)[0].trim();
+        obj.id ||= newId();
+        obj.paper = { title: guess, authors: "", venue: "", short: "", year: +(obj.date || "").slice(0, 4) || new Date().getFullYear(), url: "" };
+        obj.autotext = false;
+      }
       if (b.dataset.act === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
       if (b.dataset.act === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
       setDirty(); renderTabs(); renderPanel();

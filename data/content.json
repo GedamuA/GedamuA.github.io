@@ -23,7 +23,20 @@
       "Action Quality Assessment",
       "Self-/Semi-supervised Learning",
       "Multimodal Reasoning"
-    ]
+    ],
+    "aliases": [
+      "Kumie Gedamu",
+      "K Gedamu",
+      "GA Kumie",
+      "KG Alemu",
+      "G Alemu",
+      "Gedamu Alemu"
+    ],
+    "scholar_stats": {
+      "citations": 420,
+      "h_index": 12,
+      "i10_index": 12
+    }
   },
   "news": [
     {
@@ -69,7 +82,9 @@
       "note": "IF 15.3",
       "image": "TIP",
       "selected": true,
-      "links": []
+      "links": [],
+      "citations": 1,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:mVmsd5A6BfQC"
     },
     {
       "title": "Visual-semantic Alignment Temporal Parsing for Action Quality Assessment",
@@ -80,7 +95,9 @@
       "note": "IF 11.1",
       "image": "",
       "selected": true,
-      "links": []
+      "links": [],
+      "citations": 34,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:MXK_kJrjxJIC"
     },
     {
       "title": "Self-supervised Subaction Parsing Network for Semi-supervised Action Quality Assessment",
@@ -91,7 +108,9 @@
       "note": "IF 13.7",
       "image": "",
       "selected": true,
-      "links": []
+      "links": [],
+      "citations": 18,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:8k81kl-MbHgC"
     },
     {
       "title": "Fine-Grained Spatio-Temporal Parsing Network for Action Quality Assessment",
@@ -102,7 +121,9 @@
       "note": "IF 15.3",
       "image": "https://ieeexplore.ieee.org/document/11483291",
       "selected": true,
-      "links": []
+      "links": [],
+      "citations": 43,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:0EnyYjriUFMC"
     },
     {
       "title": "Relation-mining Self-attention Network for Skeleton-based Human Action Recognition",
@@ -113,7 +134,9 @@
       "note": "IF 7.6",
       "image": "",
       "selected": true,
-      "links": []
+      "links": [],
+      "citations": 91,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:LkGwnXOMwfcC"
     },
     {
       "title": "Arbitrary-view Human Action Recognition via Novel-view Action Generation",
@@ -124,7 +147,9 @@
       "note": "IF 7.6",
       "image": "",
       "selected": true,
-      "links": []
+      "links": [],
+      "citations": 52,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:IjCSPb-OGe4C"
     },
     {
       "title": "Dual-attention Network for View-invariant Action Recognition",
@@ -135,7 +160,9 @@
       "note": "IF 5.0",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 15,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:UebtZRa9Y70C"
     },
     {
       "title": "Spatio-temporal Dual-attention Network for View-invariant Human Action Recognition",
@@ -146,7 +173,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 7,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:ufrVoPGSRksC"
     },
     {
       "title": "Decoupling Representations with Quantized Vectors for Semi-Supervised Action Quality Assessment",
@@ -157,7 +186,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 2,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:qxL8FJ1GzNcC"
     },
     {
       "title": "DUCore: Dual Uncertainty-Guided Consistency and Regional Contrastive Learning for Semi-supervised Medical Image Segmentation",
@@ -168,7 +199,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 4,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:aqlVkmm33-oC"
     },
     {
       "title": "Learning from Ambiguity: Uncertainty-Weighted Consistency and Structure-Aware Contrastive Objectives for Medical Image Segmentation",
@@ -179,7 +212,9 @@
       "note": "Accepted",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:L8Ckcad2t8MC"
     },
     {
       "title": "View-Invariant Human Action Recognition via View Transformation Network (VTN)",
@@ -190,7 +225,9 @@
       "note": "IF 9.7",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 23,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:Y0pCki6q_DkC"
     },
     {
       "title": "Self-Supervised Scene-Debiasing for Video Representation Learning via Background Patching",
@@ -201,7 +238,9 @@
       "note": "IF 9.7",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 21,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:YsMSGLbcyi4C"
     },
     {
       "title": "Actor-Aware Self-Supervised Learning for Semi-Supervised Video Representation Learning",
@@ -212,7 +251,9 @@
       "note": "IF 11.1",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 16,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:roLk4NBRz8UC"
     },
     {
       "title": "Audio-Visual Contrastive and Consistency Learning for Semi-Supervised Action Recognition",
@@ -223,7 +264,9 @@
       "note": "IF 9.7",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 21,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:hqOjcs7Dif8C"
     },
     {
       "title": "RIA-Net: Realistic Image Animation through Semantic-aware Feature Learning Network",
@@ -234,7 +277,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:4DMP91E08xMC"
     },
     {
       "title": "AMT-Net: Adversarial Motion Transfer Network With Disentangled Shape and Pose for Realistic Image Animation",
@@ -245,7 +290,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 6,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:3fE2CSJIrl8C"
     },
     {
       "title": "Multi-level Multi-modal Feature Fusion for Action Recognition in Videos",
@@ -256,7 +303,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 3,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:eQOLeE2rZwMC"
     },
     {
       "title": "Actor-Aware Contrastive Learning for Semi-Supervised Action Recognition",
@@ -267,7 +316,9 @@
       "note": "CCF-C",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 2,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:Se3iqnhoufwC"
     },
     {
       "title": "Self-Supervised Representation Learning for Motion Control of Autonomous Vehicles",
@@ -278,7 +329,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:_FxGoFyzp5QC"
     },
     {
       "title": "Attention Augmented Residual Network for Tomato Disease Detection and Classification",
@@ -289,7 +342,9 @@
       "note": "IF 1.2",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 30,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:Tyk-4Ss8FVUC"
     },
     {
       "title": "Attention Augmented Convolutional Neural Network for Fine-grained Plant Disease Classification and Visualization using Stochastic Sample Transformations",
@@ -300,7 +355,9 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 7,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:W7OEmFMy1HYC"
     },
     {
       "title": "Generation and Transformation Invariant Learning for Tomato Disease Classification",
@@ -311,7 +368,54 @@
       "note": "",
       "image": "",
       "selected": false,
-      "links": []
+      "links": [],
+      "citations": 5,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:zYLM7Y9cAGgC"
+    },
+    {
+      "title": "REFORM-3D: A Representation-Centric Evaluation Framework for 3D Medical Vision Foundation Models",
+      "authors": "M Assefa, M Naseer, D Velayudhan, GA Kumie, N Werghi",
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "short": "NeurIPS",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": [],
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:ZeXyd9-uunAC",
+      "source": "scholar",
+      "added": "2026-12-03"
+    },
+    {
+      "title": "Dense Mapping: Leveraging Semantic Asymmetry for Multi-Modal Prompt Learning",
+      "authors": "X Zeng, Z Guo, K Gedamu, J Shao",
+      "venue": "International Conference on Intelligent Computing",
+      "short": "",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": [],
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:7PzlFSSx8tAC",
+      "source": "scholar",
+      "added": "2026-12-03"
+    },
+    {
+      "title": "Plant disease classification using two pathway encoder GAN data generation",
+      "authors": "G Yilma, S Belay, Z Qin, K Gedamu, M Ayalew",
+      "venue": "2020 17th international computer conference on wavelet active media",
+      "short": "",
+      "year": 2020,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": [],
+      "citations": 19,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:UeHWp8X0CEIC",
+      "source": "scholar",
+      "added": "2026-12-03"
     }
   ],
   "experience": [
@@ -409,5 +513,14 @@
       "text": "NeurIPS, ICLR, ICML, AAAI, ACM MM, ACM MM Asia"
     }
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-03",
+  "scholar": {
+    "user_id": "dbrVI_oAAAAJ",
+    "ignore": [
+      "2023 Index IEEE Transactions on Circuits and Systems for Video Technology Vol. 33",
+      "2021 IEEE 2nd International Conference on Pattern Recognition and Machine Learning PRML 2021"
+    ],
+    "synced_once": true,
+    "last_sync": "2026-12-03"
+  }
 }

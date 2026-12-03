@@ -51,3 +51,6 @@ main { min-width: 0; }
   .layout { grid-template-columns: 1fr; }
   .bar { flex-wrap: wrap; }
 }
+.paperbox { background: #f3f7fd; border: 1px solid #d6e4f7; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+.paperbox > span { font-weight: 600; color: #1a5fb4; }
+.paperbox .row { margin: 6px 0; }

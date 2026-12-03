@@ -173,27 +173,42 @@ def main():
     aliases = data.get("profile", {}).get("aliases") or [data.get("profile", {}).get("name", "")]
     ignore = cfg.get("ignore", [])
 
+    pubs = data.setdefault("publications", [])
+    news = data.setdefault("news", [])
+
+    # 1) News items about a paper (added in the dashboard) → make sure the paper is in Publications.
+    for n in news:
+        paper = n.get("paper") or {}
+        if not (paper.get("title") or "").strip():
+            continue
+        n.setdefault("id", "n" + norm(paper["title"])[:12])
+        p = next((x for x in pubs if x.get("news_id") == n["id"]), None) or find_match({"title": paper["title"]}, pubs)
+        if not p:
+            p = {"title": paper["title"].strip(), "authors": paper.get("authors", ""), "venue": paper.get("venue", ""),
+                 "short": paper.get("short", ""), "year": paper.get("year") or "", "note": "", "image": "",
+                 "selected": False, "links": [{"label": "Paper", "url": paper["url"]}] if paper.get("url") else []}
+            pubs.insert(0, p)
+            print(f"  + from news: {p['title']}")
+        p["news_id"] = n["id"]
+
+    # 2) Google Scholar → Publications (+ News for newly found papers).
+    sch, stats = None, None
     try:
         sch, stats = fetch_scholar(user)
         source = "Google Scholar"
     except Blocked as e:
         key = os.environ.get("SERPAPI_KEY")
-        if not key:
-            warn(f"Google Scholar blocked the request ({e}). Nothing changed; it will retry on the next run. "
+        if key:
+            sch, stats = fetch_serpapi(user, key)
+            source = "SerpAPI"
+        else:
+            warn(f"Google Scholar blocked the request ({e}). Scholar data not refreshed; it will retry on the next run. "
                  "Add a SERPAPI_KEY repository secret for a reliable fallback.")
-            return 0
-        sch, stats = fetch_serpapi(user, key)
-        source = "SerpAPI"
-    print(f"Fetched {len(sch)} entries from {source}; stats={stats}")
-    if not sch:
-        warn("Scholar returned no publications; leaving the site unchanged.")
-        return 0
-
-    pubs = data.setdefault("publications", [])
-    news = data.setdefault("news", [])
+    if sch is not None:
+        print(f"Fetched {len(sch)} entries from {source}; stats={stats}")
     first_run = not cfg.get("synced_once")
     added = []
-    for sp in sch:
+    for sp in sch or []:
         if not is_mine(sp, aliases, ignore):
             continue
         p = find_match(sp, pubs)
@@ -213,18 +228,28 @@ def main():
 
     # News for new papers. On the very first sync only recent papers get a news item,
     # so a backlog of old papers doesn't flood the news list.
+    # A paper you already announced yourself (same title in any news text) gets no second item.
     this_year = dt.date.today().year
     for p in added:
         if first_run and (not p["year"] or int(p["year"]) < this_year):
             continue
+        key = norm(p["title"])[:40]
+        if any(key in norm(text(n.get("text"))) or norm((n.get("paper") or {}).get("title")) == norm(p["title"]) for n in news):
+            continue
         venue = p["short"] or p["venue"]
-        news.insert(0, {"date": TODAY, "text": f"New paper <b>“{html.escape(p['title'])}”</b>"
-                                               f"{' in <b>' + html.escape(venue) + '</b>' if venue else ''}.", "auto": True})
+        nid = "s" + key[:12]
+        news.insert(0, {"id": nid, "date": TODAY, "auto": True, "autotext": True,
+                        "text": f"New paper <b>“{html.escape(p['title'])}”</b>"
+                                f"{' in <b>' + html.escape(venue) + '</b>' if venue else ''}.",
+                        "paper": {"title": p["title"], "authors": p["authors"], "venue": p["venue"],
+                                  "short": p["short"], "year": p["year"], "url": ""}})
+        p["news_id"] = nid
 
     if stats and all(v is not None for v in stats.values()):
         data.setdefault("profile", {})["scholar_stats"] = stats
     cfg["user_id"] = user
-    cfg["synced_once"] = True
+    if sch is not None:
+        cfg["synced_once"] = True
 
     after = json.dumps({**data, "scholar": {k: v for k, v in cfg.items() if k != "last_sync"}}, sort_keys=True)
     before_cmp = json.loads(before)
