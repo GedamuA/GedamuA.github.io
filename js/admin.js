@@ -244,7 +244,8 @@ async function uploadImage(file) {
 function renderTabs() {
   $("tabs").innerHTML = Object.entries(SECTIONS).map(([k, s]) =>
     `<button data-k="${k}" class="${k === current ? "on" : ""}">${s.label}<span class="count">${s.single ? "" : (data[k] || []).length}</span></button>`).join("") +
-    `<div class="tabsep"></div><button data-k="jobs" class="${current === "jobs" ? "on" : ""}">💼 Jobs <span class="count">${typeof jobsNewCount === "function" ? jobsNewCount() : ""}</span></button>`;
+    `<div class="tabsep"></div><button data-k="jobs" class="${current === "jobs" ? "on" : ""}">💼 Jobs <span class="count">${typeof jobsNewCount === "function" ? jobsNewCount() : ""}</span></button>` +
+    `<button data-k="visitors" class="${current === "visitors" ? "on" : ""}">📊 Visitors</button>`;
   $("tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { current = b.dataset.k; filter = ""; renderTabs(); renderPanel(); }));
 }
 
@@ -289,6 +290,7 @@ function itemHTML(sec, obj, i, n) {
 
 function renderPanel() {
   if (current === "jobs") return renderJobs();
+  if (current === "visitors") return renderVisitors();
   const sec = SECTIONS[current];
   const panel = $("panel");
   if (sec.single) {
@@ -403,3 +405,16 @@ $("btn-sync").onclick = async () => {
   } catch (e) { toast("Could not start sync: " + e.message, true); }
   finally { setTimeout(() => { btn.disabled = false; btn.textContent = "↻ Sync Scholar now"; }, 75000); }
 };
+
+// ---------- Visitors (Flag Counter) ----------
+// The public homepage loads a 1-pixel Flag Counter image that records each visit and its country.
+// This tab shows Flag Counter's statistics page, which does not itself count as a visit.
+const FLAG_COUNTER = { id: "ttW1", stats: "https://s05.flagcounter.com/more/ttW1/" };
+function renderVisitors() {
+  $("panel").innerHTML = `
+    <div class="panel-head"><h2>📊 Visitors</h2>
+      <a class="btnlink" href="https://s05.flagcounter.com/countries/${FLAG_COUNTER.id}/" target="_blank" rel="noopener">All countries ↗</a>
+      <a class="btnlink" href="${FLAG_COUNTER.stats}" target="_blank" rel="noopener">Open full statistics ↗</a></div>
+    <p class="jobs-meta">Visits to your homepage by country (from Flag Counter). Your own visits to the homepage are counted too.</p>
+    <iframe class="visitors" src="${FLAG_COUNTER.stats}" title="Visitor statistics" loading="lazy"></iframe>`;
+}
