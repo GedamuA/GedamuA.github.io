@@ -7,7 +7,21 @@
   <title>Site Dashboard</title>
   <link rel="stylesheet" href="css/admin.css">
 </head>
-<body>
+<body class="locked">
+  <div id="login" class="login">
+    <form id="login-form" class="login-box">
+      <h1>Website Dashboard</h1>
+      <p>Sign in with your GitHub access token. Only a token that can write to the website repository opens the dashboard.</p>
+      <label>Access token <input id="login-token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>
+      <details><summary>Repository</summary>
+        <label>Website repo <input id="login-repo" placeholder="GedamuA/GedamuA.github.io"></label>
+      </details>
+      <p id="login-error" class="login-error" hidden></p>
+      <button class="primary" id="login-btn">Sign in</button>
+      <p class="hint">The token is stored only in this browser. On a shared computer, use <b>Log out</b> when you finish. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a></p>
+      <p class="hint"><a href="index.html">← Back to the website</a></p>
+    </form>
+  </div>
   <header class="bar">
     <strong>Website Dashboard</strong>
     <span id="status" class="status">Loading…</span>
@@ -16,6 +30,7 @@
     <button id="btn-sync" class="ghost" title="Fetch new papers and citations from Google Scholar">↻ Sync Scholar now</button>
     <button id="btn-download" class="ghost">Download JSON</button>
     <button id="btn-publish" class="primary">Publish to GitHub</button>
+    <button id="btn-logout" title="Remove the token from this browser">Log out</button>
   </header>
 
   <div class="layout">

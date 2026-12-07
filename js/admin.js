@@ -382,11 +382,60 @@ $("gh-save").onclick = () => {
   localStorage.setItem("gh_jobs_repo", $("gh-jobs-repo").value.trim() || "GedamuA/job-finder");
   if (typeof resetJobs === "function") resetJobs();
   if (dirty && !confirm("Reloading will replace your unpublished edits with the GitHub copy (your draft stays saved in this browser). Continue?")) return;
-  load();
+  unlock();
 };
 $("btn-publish").onclick = publish;
 $("btn-download").onclick = download;
-load();
+
+// ---------- sign-in ----------
+// The dashboard stays hidden until GitHub confirms the token can write to the website repo.
+// (A token from any other GitHub account can read the public repo, so reading alone is not enough.)
+async function checkToken(token, repo) {
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } });
+  } catch (e) { return `Network error (${e.message}). Check your connection to api.github.com.`; }
+  if (r.status === 401) return "GitHub did not accept this token: it is wrong or expired.";
+  if (r.status === 404) return `This token cannot see the repo "${repo}".`;
+  if (!r.ok) return `GitHub answered ${r.status}. Try again.`;
+  const j = await r.json();
+  if (!j.permissions?.push) return `This token cannot write to "${repo}", so it cannot open the dashboard.`;
+  return "";
+}
+function lock(msg) {
+  document.body.classList.add("locked");
+  $("login-repo").value = gh.repo;
+  const e = $("login-error"); e.textContent = msg || ""; e.hidden = !msg;
+  $("login-token").focus();
+}
+async function unlock() {
+  if (!gh.token) return lock();
+  const err = await checkToken(gh.token, gh.repo);
+  if (err) return lock(err);
+  document.body.classList.remove("locked");
+  $("gh-repo").value = gh.repo; $("gh-token").value = gh.token;
+  load();
+}
+$("login-form").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const token = $("login-token").value.trim(), repo = $("login-repo").value.trim() || guessRepo();
+  const btn = $("login-btn"); btn.disabled = true; btn.textContent = "Checking…";
+  const err = await checkToken(token, repo);
+  btn.disabled = false; btn.textContent = "Sign in";
+  if (err) return lock(err);
+  localStorage.setItem("gh_token", token); localStorage.setItem("gh_repo", repo);
+  $("login-token").value = "";
+  unlock();
+};
+$("btn-logout").onclick = () => {
+  if (dirty && !confirm("You have unpublished edits. Logging out deletes them from this browser. Log out anyway?")) return;
+  for (const k of ["gh_token", "draft"]) localStorage.removeItem(k);
+  dirty = false; data = null; sha = null;
+  if (typeof resetJobs === "function") resetJobs();
+  $("gh-token").value = ""; $("panel").innerHTML = ""; $("tabs").innerHTML = "";
+  lock("You are logged out. The token was removed from this browser.");
+};
+unlock();
 
 // Trigger the "Sync Google Scholar" GitHub Action right away (it also runs daily on its own).
 $("btn-sync").onclick = async () => {
