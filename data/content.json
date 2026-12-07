@@ -31,7 +31,7 @@
       "Gedamu Alemu"
     ],
     "scholar_stats": {
-      "citations": 421,
+      "citations": 425,
       "h_index": 12,
       "i10_index": 12
     }
@@ -134,7 +134,7 @@
       "image": "",
       "selected": true,
       "links": [],
-      "citations": 18,
+      "citations": 20,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:8k81kl-MbHgC"
     },
     {
@@ -147,7 +147,7 @@
       "image": "https://ieeexplore.ieee.org/document/11483291",
       "selected": true,
       "links": [],
-      "citations": 44,
+      "citations": 46,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:0EnyYjriUFMC"
     },
     {
@@ -538,7 +538,7 @@
       "text": "NeurIPS, ICLR, ICML, AAAI, ACM MM, ACM MM Asia"
     }
   ],
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "scholar": {
     "user_id": "dbrVI_oAAAAJ",
     "ignore": [
@@ -546,6 +546,6 @@
       "2021 IEEE 2nd International Conference on Pattern Recognition and Machine Learning PRML 2021"
     ],
     "synced_once": true,
-    "last_sync": "2026-12-06"
+    "last_sync": "2026-12-07"
   }
 }
