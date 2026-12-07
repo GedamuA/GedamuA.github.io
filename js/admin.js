@@ -499,3 +499,34 @@ $("btn-logout").onclick = () => {
   lock("", "You are logged out.");
 };
 unlock();
+
+// Trigger the "Sync Google Scholar" GitHub Action right away (it also runs daily on its own).
+$("btn-sync").onclick = async () => {
+  if (!gh.token) { toast("Add your GitHub token first.", true); return; }
+  if (dirty && !confirm("Publish or download your unsaved edits first — the sync will reload content from GitHub. Continue anyway?")) return;
+  const btn = $("btn-sync"); btn.disabled = true; btn.textContent = "Syncing…";
+  try {
+    const r = await fetch(`https://api.github.com/repos/${gh.repo}/actions/workflows/scholar-sync.yml/dispatches`, {
+      method: "POST", headers: { Authorization: `Bearer ${gh.token}`, Accept: "application/vnd.github+json" },
+      body: JSON.stringify({ ref: gh.branch }),
+    });
+    if (r.status === 403 || r.status === 404) throw new Error(`${r.status}. Give the token Repository permissions → Actions: "Read and write" (it currently only has Contents).`);
+    if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({}))).message || ""}`);
+    toast("Scholar sync started. It takes about 1 minute; this page reloads the content when done.");
+    setTimeout(() => { if (!dirty) load(); }, 75000);
+  } catch (e) { toast("Could not start sync: " + e.message, true); }
+  finally { setTimeout(() => { btn.disabled = false; btn.textContent = "↻ Sync Scholar now"; }, 75000); }
+};
+
+// ---------- Visitors (Flag Counter) ----------
+// The public homepage loads a 1-pixel Flag Counter image that records each visit and its country.
+// This tab shows Flag Counter's statistics page, which does not itself count as a visit.
+const FLAG_COUNTER = { id: "ttW1", stats: "https://s05.flagcounter.com/more/ttW1/" };
+function renderVisitors() {
+  $("panel").innerHTML = `
+    <div class="panel-head"><h2>📊 Visitors</h2>
+      <a class="btnlink" href="https://s05.flagcounter.com/countries/${FLAG_COUNTER.id}/" target="_blank" rel="noopener">All countries ↗</a>
+      <a class="btnlink" href="${FLAG_COUNTER.stats}" target="_blank" rel="noopener">Open full statistics ↗</a></div>
+    <p class="jobs-meta">Visits to your homepage by country (from Flag Counter). Your own visits to the homepage are counted too.</p>
+    <iframe class="visitors" src="${FLAG_COUNTER.stats}" title="Visitor statistics"></iframe>`;
+}
