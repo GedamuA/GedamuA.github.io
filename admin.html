@@ -11,14 +11,21 @@
   <div id="login" class="login">
     <form id="login-form" class="login-box">
       <h1>Website Dashboard</h1>
-      <p>Sign in with your GitHub access token. Only a token that can write to the website repository opens the dashboard.</p>
-      <label>Access token <input id="login-token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>
-      <details><summary>Repository</summary>
-        <label>Website repo <input id="login-repo" placeholder="GedamuA/GedamuA.github.io"></label>
-      </details>
+      <p id="login-intro"></p>
+      <label>Username <input id="login-user" autocomplete="username" placeholder="GedamuA" required></label>
+      <label>Password <input id="login-pass" type="password" autocomplete="current-password" required></label>
+      <div id="setup-fields">
+        <label>Repeat password <input id="login-pass2" type="password" autocomplete="new-password"></label>
+        <label id="token-label">GitHub access token <input id="login-token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+        <p id="token-saved" class="hint" hidden>Using the GitHub token already saved in this browser.</p>
+        <details><summary>Repository</summary>
+          <label>Website repo <input id="login-repo" placeholder="GedamuA/GedamuA.github.io"></label>
+        </details>
+      </div>
       <p id="login-error" class="login-error" hidden></p>
+      <p id="login-msg" class="login-msg" hidden></p>
       <button class="primary" id="login-btn">Sign in</button>
-      <p class="hint">The token is stored only in this browser. On a shared computer, use <b>Log out</b> when you finish. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a></p>
+      <p class="hint" id="login-switch"></p>
       <p class="hint"><a href="index.html">← Back to the website</a></p>
     </form>
   </div>
@@ -40,10 +47,9 @@
         <h4>GitHub connection</h4>
         <label>Repository <input id="gh-repo" placeholder="GedamuA/GedamuA.github.io"></label>
         <label>Branch <input id="gh-branch" placeholder="main"></label>
-        <label>Access token <input id="gh-token" type="password" placeholder="github_pat_…"></label>
         <label>Private jobs repo <input id="gh-jobs-repo" placeholder="GedamuA/job-finder"></label>
         <button id="gh-save" class="ghost small">Save &amp; reload from GitHub</button>
-        <p class="hint">The token is kept only in this browser (localStorage). Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> with <i>Contents: Read and write</i> on your site repo only.</p>
+        <p class="hint">Your GitHub token is stored encrypted with your dashboard password, only in this browser. To change the password or token: Log out → “Set up again”.</p>
       </div>
     </aside>
     <main id="panel"></main>

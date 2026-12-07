@@ -121,7 +121,8 @@ function linkPapers() {
 const gh = {
   get repo() { return localStorage.getItem("gh_repo") || guessRepo(); },
   get branch() { return localStorage.getItem("gh_branch") || "main"; },
-  get token() { return localStorage.getItem("gh_token") || ""; },
+  // The plain token lives only in this tab's session after sign-in; at rest it is encrypted (see sign-in below).
+  get token() { return sessionStorage.getItem("gh_session") || ""; },
   get jobsRepo() { return localStorage.getItem("gh_jobs_repo") || "GedamuA/job-finder"; },
 };
 function guessRepo() {
@@ -374,11 +375,10 @@ function bindItems(sec) {
 }
 
 // ---------- init ----------
-$("gh-repo").value = gh.repo; $("gh-branch").value = gh.branch; $("gh-token").value = gh.token; $("gh-jobs-repo").value = gh.jobsRepo;
+$("gh-repo").value = gh.repo; $("gh-branch").value = gh.branch; $("gh-jobs-repo").value = gh.jobsRepo;
 $("gh-save").onclick = () => {
   localStorage.setItem("gh_repo", $("gh-repo").value.trim());
   localStorage.setItem("gh_branch", $("gh-branch").value.trim() || "main");
-  localStorage.setItem("gh_token", $("gh-token").value.trim());
   localStorage.setItem("gh_jobs_repo", $("gh-jobs-repo").value.trim() || "GedamuA/job-finder");
   if (typeof resetJobs === "function") resetJobs();
   if (dirty && !confirm("Reloading will replace your unpublished edits with the GitHub copy (your draft stays saved in this browser). Continue?")) return;
@@ -387,83 +387,115 @@ $("gh-save").onclick = () => {
 $("btn-publish").onclick = publish;
 $("btn-download").onclick = download;
 
-// ---------- sign-in ----------
-// The dashboard stays hidden until GitHub confirms the token can write to the website repo.
-// (A token from any other GitHub account can read the public repo, so reading alone is not enough.)
-async function checkToken(token, repo) {
-  let r;
+// ---------- sign-in (username + password) ----------
+// A static site has no server, so the password cannot be checked by one. Instead, the GitHub token is
+// encrypted with the password (PBKDF2 + AES-GCM) and kept only in this browser. A wrong password cannot
+// decrypt it, so nothing opens. After sign-in the plain token is kept only for this tab (sessionStorage).
+// GitHub must also confirm the token belongs to the username and can write to the website repo.
+const VAULT = "gh_vault", ITER = 310000;
+const b64 = (u8) => btoa(String.fromCharCode(...u8));
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function keyFrom(password, salt, iter) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function sealToken(user, password, token) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFrom(password, salt, ITER), new TextEncoder().encode(token)));
+  localStorage.setItem(VAULT, JSON.stringify({ user, iter: ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }));
+}
+async function openToken(user, password) {
+  const v = vault();
+  if (!v || v.user.toLowerCase() !== user.toLowerCase()) return null;
   try {
-    r = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } });
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(v.iv) }, await keyFrom(password, unb64(v.salt), v.iter), unb64(v.ct));
+    return new TextDecoder().decode(pt);
+  } catch { return null; }
+}
+const vault = () => { try { return JSON.parse(localStorage.getItem(VAULT) || "null"); } catch { return null; } };
+
+async function checkToken(token, repo, user) {
+  const h = { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } };
+  let r, me;
+  try {
+    me = await fetch("https://api.github.com/user", h);
+    r = await fetch(`https://api.github.com/repos/${repo}`, h);
   } catch (e) { return `Network error (${e.message}). Check your connection to api.github.com.`; }
-  if (r.status === 401) return "GitHub did not accept this token: it is wrong or expired.";
-  if (r.status === 404) return `This token cannot see the repo "${repo}".`;
+  if (me.status === 401 || r.status === 401) return "GitHub did not accept the token: it is wrong or expired.";
+  if (me.ok && user) {
+    const login = (await me.json()).login || "";
+    if (login && login.toLowerCase() !== user.toLowerCase()) return `This token belongs to GitHub user "${login}", not "${user}".`;
+  }
+  if (r.status === 404) return `The token cannot see the repo "${repo}".`;
   if (!r.ok) return `GitHub answered ${r.status}. Try again.`;
-  const j = await r.json();
-  if (!j.permissions?.push) return `This token cannot write to "${repo}", so it cannot open the dashboard.`;
+  if (!(await r.json()).permissions?.push) return `This token cannot write to "${repo}", so it cannot open the dashboard.`;
   return "";
 }
-function lock(msg) {
+
+let setupMode = false;
+function lock(err, msg) {
   document.body.classList.add("locked");
+  setupMode = !vault();
+  const legacy = localStorage.getItem("gh_token"); // token saved by the older dashboard
+  $("login-intro").textContent = setupMode
+    ? "First sign-in on this browser: choose a dashboard password. Your GitHub token is locked with it and stored only here."
+    : "Sign in with your username and dashboard password.";
+  $("setup-fields").hidden = !setupMode;
+  $("token-label").hidden = !!legacy; $("token-saved").hidden = !legacy;
+  $("login-pass").autocomplete = setupMode ? "new-password" : "current-password";
+  $("login-btn").textContent = setupMode ? "Create password and sign in" : "Sign in";
+  $("login-switch").innerHTML = setupMode ? "" : 'Forgot the password, or have a new token? <a href="#" id="reset-link">Set up again</a>';
+  $("reset-link")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (!confirm("This removes the saved sign-in from this browser. You will need your GitHub token to set up a new password. Continue?")) return;
+    localStorage.removeItem(VAULT); lock();
+  });
   $("login-repo").value = gh.repo;
-  const e = $("login-error"); e.textContent = msg || ""; e.hidden = !msg;
-  $("login-token").focus();
+  if (!$("login-user").value) $("login-user").value = vault()?.user || "";
+  $("login-pass").value = ""; $("login-pass2").value = "";
+  const e = $("login-error"); e.textContent = err || ""; e.hidden = !err;
+  const m = $("login-msg"); m.textContent = msg || ""; m.hidden = !msg;
+  ($("login-user").value ? $("login-pass") : $("login-user")).focus();
 }
 async function unlock() {
   if (!gh.token) return lock();
-  const err = await checkToken(gh.token, gh.repo);
-  if (err) return lock(err);
+  const err = await checkToken(gh.token, gh.repo, vault()?.user);
+  if (err) { sessionStorage.removeItem("gh_session"); return lock(err + " Use “Set up again” with a new token."); }
   document.body.classList.remove("locked");
-  $("gh-repo").value = gh.repo; $("gh-token").value = gh.token;
+  $("gh-repo").value = gh.repo;
   load();
 }
 $("login-form").onsubmit = async (ev) => {
   ev.preventDefault();
-  const token = $("login-token").value.trim(), repo = $("login-repo").value.trim() || guessRepo();
-  const btn = $("login-btn"); btn.disabled = true; btn.textContent = "Checking…";
-  const err = await checkToken(token, repo);
-  btn.disabled = false; btn.textContent = "Sign in";
-  if (err) return lock(err);
-  localStorage.setItem("gh_token", token); localStorage.setItem("gh_repo", repo);
-  $("login-token").value = "";
-  unlock();
+  const user = $("login-user").value.trim(), pass = $("login-pass").value;
+  const btn = $("login-btn"), label = btn.textContent; btn.disabled = true; btn.textContent = "Checking…";
+  try {
+    if (setupMode) {
+      const token = localStorage.getItem("gh_token") || $("login-token").value.trim();
+      const repo = $("login-repo").value.trim() || guessRepo();
+      if (pass.length < 8) return lock("Choose a password of at least 8 characters.");
+      if (pass !== $("login-pass2").value) return lock("The two passwords are different.");
+      if (!token) return lock("Paste your GitHub access token.");
+      const err = await checkToken(token, repo, user);
+      if (err) { if (!err.startsWith("Network")) localStorage.removeItem("gh_token"); return lock(err); } // a bad old token must be replaceable
+      await sealToken(user, pass, token);
+      localStorage.removeItem("gh_token"); localStorage.setItem("gh_repo", repo);
+      $("login-token").value = "";
+      sessionStorage.setItem("gh_session", token);
+    } else {
+      const token = await openToken(user, pass);
+      if (!token) { await new Promise((r) => setTimeout(r, 1000)); return lock("Wrong username or password."); }
+      sessionStorage.setItem("gh_session", token);
+    }
+    await unlock();
+  } finally { btn.disabled = false; if (btn.textContent === "Checking…") btn.textContent = label; }
 };
 $("btn-logout").onclick = () => {
   if (dirty && !confirm("You have unpublished edits. Logging out deletes them from this browser. Log out anyway?")) return;
-  for (const k of ["gh_token", "draft"]) localStorage.removeItem(k);
+  sessionStorage.removeItem("gh_session"); localStorage.removeItem("draft");
   dirty = false; data = null; sha = null;
   if (typeof resetJobs === "function") resetJobs();
-  $("gh-token").value = ""; $("panel").innerHTML = ""; $("tabs").innerHTML = "";
-  lock("You are logged out. The token was removed from this browser.");
+  $("panel").innerHTML = ""; $("tabs").innerHTML = "";
+  lock("", "You are logged out.");
 };
 unlock();
-
-// Trigger the "Sync Google Scholar" GitHub Action right away (it also runs daily on its own).
-$("btn-sync").onclick = async () => {
-  if (!gh.token) { toast("Add your GitHub token first.", true); return; }
-  if (dirty && !confirm("Publish or download your unsaved edits first — the sync will reload content from GitHub. Continue anyway?")) return;
-  const btn = $("btn-sync"); btn.disabled = true; btn.textContent = "Syncing…";
-  try {
-    const r = await fetch(`https://api.github.com/repos/${gh.repo}/actions/workflows/scholar-sync.yml/dispatches`, {
-      method: "POST", headers: { Authorization: `Bearer ${gh.token}`, Accept: "application/vnd.github+json" },
-      body: JSON.stringify({ ref: gh.branch }),
-    });
-    if (r.status === 403 || r.status === 404) throw new Error(`${r.status}. Give the token Repository permissions → Actions: "Read and write" (it currently only has Contents).`);
-    if (!r.ok) throw new Error(`${r.status} ${(await r.json().catch(() => ({}))).message || ""}`);
-    toast("Scholar sync started. It takes about 1 minute; this page reloads the content when done.");
-    setTimeout(() => { if (!dirty) load(); }, 75000);
-  } catch (e) { toast("Could not start sync: " + e.message, true); }
-  finally { setTimeout(() => { btn.disabled = false; btn.textContent = "↻ Sync Scholar now"; }, 75000); }
-};
-
-// ---------- Visitors (Flag Counter) ----------
-// The public homepage loads a 1-pixel Flag Counter image that records each visit and its country.
-// This tab shows Flag Counter's statistics page, which does not itself count as a visit.
-const FLAG_COUNTER = { id: "ttW1", stats: "https://s05.flagcounter.com/more/ttW1/" };
-function renderVisitors() {
-  $("panel").innerHTML = `
-    <div class="panel-head"><h2>📊 Visitors</h2>
-      <a class="btnlink" href="https://s05.flagcounter.com/countries/${FLAG_COUNTER.id}/" target="_blank" rel="noopener">All countries ↗</a>
-      <a class="btnlink" href="${FLAG_COUNTER.stats}" target="_blank" rel="noopener">Open full statistics ↗</a></div>
-    <p class="jobs-meta">Visits to your homepage by country (from Flag Counter). Your own visits to the homepage are counted too.</p>
-    <iframe class="visitors" src="${FLAG_COUNTER.stats}" title="Visitor statistics" loading="lazy"></iframe>`;
-}
