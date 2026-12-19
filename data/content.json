@@ -38,6 +38,20 @@
   },
   "news": [
     {
+      "id": "mxtz4z49vf1k",
+      "date": "2026-12-19",
+      "text": "New paper <b>“<a href=\"https://link.springer.com/chapter/10.1007/978-981-92-9108-3_29\">An Explainable Machine Learning Framework for Chronic Kidney Disease Classification in Diabetic Patients</a>”</b> accepted to <b>ADC </b>.",
+      "autotext": true,
+      "paper": {
+        "title": "An Explainable Machine Learning Framework for Chronic Kidney Disease Classification in Diabetic Patients",
+        "authors": "Md Gias Uddin, Xin Man, Kumie Gedamu, and Jie Shao",
+        "venue": "37th Australasian Database Conference, ",
+        "short": "ADC ",
+        "year": 2026,
+        "url": "https://link.springer.com/chapter/10.1007/978-981-92-9108-3_29"
+      }
+    },
+    {
       "id": "mx757oqf8r4z",
       "date": "2026-10-19",
       "text": "New paper <b>“SBHA: A Scalable Benchmark for Hallucination Attacks in Large Vision-Language Models”</b> accepted to <b>ADC</b>.",
@@ -86,6 +100,23 @@
     }
   ],
   "publications": [
+    {
+      "title": "An Explainable Machine Learning Framework for Chronic Kidney Disease Classification in Diabetic Patients",
+      "authors": "Md Gias Uddin, Xin Man, Kumie Gedamu, and Jie Shao",
+      "venue": "37th Australasian Database Conference, ",
+      "short": "ADC ",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://link.springer.com/chapter/10.1007/978-981-92-9108-3_29"
+        }
+      ],
+      "news_id": "mxtz4z49vf1k"
+    },
     {
       "title": "SBHA: A Scalable Benchmark for Hallucination Attacks in Large Vision-Language Models",
       "authors": "Dongdong Liu, Xin Man, Kumie Gedamu , Jie Shao",
@@ -538,7 +569,7 @@
       "text": "NeurIPS, ICLR, ICML, AAAI, ACM MM, ACM MM Asia"
     }
   ],
-  "updated": "2026-12-13",
+  "updated": "2026-12-19",
   "scholar": {
     "user_id": "dbrVI_oAAAAJ",
     "ignore": [
