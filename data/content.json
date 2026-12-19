@@ -31,7 +31,7 @@
       "Gedamu Alemu"
     ],
     "scholar_stats": {
-      "citations": 428,
+      "citations": 431,
       "h_index": 12,
       "i10_index": 12
     }
@@ -127,7 +127,9 @@
       "image": "",
       "selected": false,
       "links": [],
-      "news_id": "mx757oqf8r4z"
+      "news_id": "mx757oqf8r4z",
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:hC7cP41nSMkC"
     },
     {
       "title": "Vision–Language Collaborative Representation Learning for Action Quality Assessment",
@@ -152,7 +154,7 @@
       "image": "",
       "selected": true,
       "links": [],
-      "citations": 34,
+      "citations": 35,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:MXK_kJrjxJIC"
     },
     {
@@ -472,6 +474,21 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:UeHWp8X0CEIC",
       "source": "scholar",
       "added": "2026-12-03"
+    },
+    {
+      "title": "An Explainable Machine Learning Framework for Chronic Kidney Disease Classification in Diabetic Patients: A Comparative and Ablation Study",
+      "authors": "MG Uddin, X Man, K Gedamu, J Shao",
+      "venue": "Australasian Database Conference",
+      "short": "",
+      "year": 2026,
+      "note": "",
+      "image": "",
+      "selected": false,
+      "links": [],
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=dbrVI_oAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=dbrVI_oAAAAJ:qUcmZB5y_30C",
+      "source": "scholar",
+      "added": "2026-12-19"
     }
   ],
   "experience": [
@@ -577,6 +594,6 @@
       "2021 IEEE 2nd International Conference on Pattern Recognition and Machine Learning PRML 2021"
     ],
     "synced_once": true,
-    "last_sync": "2026-12-13"
+    "last_sync": "2026-12-19"
   }
 }
