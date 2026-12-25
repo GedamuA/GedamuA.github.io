@@ -103,7 +103,7 @@ footer { margin: 50px 0 30px; padding-top: 16px; border-top: 1px solid var(--lin
   .hero { flex-direction: column-reverse; align-items: center; padding-top: 28px; gap: 20px; }
   .hero h1 { text-align: center; }
   .subtitle { text-align: center; }
-  .navlinks { display: none; }
+  .navlinks a[href^="#"] { display: none; } /* on phones only the Lab link stays */
   .pub { flex-direction: column; gap: 10px; padding: 12px 6px; }
   .pub .thumb { flex-basis: auto; height: 140px; }
   .timeline li, .news li { flex-direction: column; gap: 0; }
